@@ -653,6 +653,12 @@ html:not(.js) .use-panel[hidden]{display:grid!important}
 /* ── pricing ── */
 .plans3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;align-items:stretch;margin-top:1rem;max-width:860px;margin-inline:auto}
 @media (max-width:980px){.plans3{grid-template-columns:minmax(0,1fr);max-width:560px;margin-inline:auto}}
+.plans3.plans4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1220px}
+@media (max-width:1180px){.plans3.plans4{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px}}
+@media (max-width:640px){.plans3.plans4{grid-template-columns:minmax(0,1fr);max-width:560px}}
+.plans4 .plan{padding:1.8rem 1.4rem}
+.price del{color:var(--muted);font:600 1.3rem var(--display);text-decoration-thickness:2px}
+.launch-note{margin:-.5rem 0 0;color:var(--muted)}
 .cur-bar{display:flex;align-items:center;justify-content:space-between;gap:.8rem 1.5rem;margin-top:clamp(1.6rem,3vw,2.4rem)}
 .cur-bar p{margin:0;max-width:60ch}
 .cur-pick{display:flex;align-items:center;gap:.7rem;flex:none;margin-left:auto}
@@ -1022,7 +1028,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
           <div class="appwin-body" id="demoBody" role="tabpanel">
             <div class="msg-user"><div class="attach"><b>JPG</b>receipt.jpg · 1.2 MB</div>What did I spend here, and on what?</div>
             <div class="msg-ai"><p>You spent <strong>$29.70</strong> at a stationery shop on 24 Oct:</p><table><tr><td>Notebooks ×4</td><td>$12.00</td></tr><tr><td>Gel pens, pack of 10</td><td>$6.50</td></tr><tr><td>Geometry set</td><td>$9.00</td></tr><tr><td>Sales tax 8%</td><td>$2.20</td></tr></table></div>
-            <div class="provenance"><span class="chip local">● on this computer</span><span class="chip">Llama 3.2 3B</span><span>photo read by SmolVLM2 · 9.6 s</span></div>
+            <div class="provenance"><span class="chip local">● on this computer</span><span class="chip">Qwen 3.5 4B</span><span>photo read by SmolVLM2 · 9.6 s</span></div>
           </div>
           <div class="composer"><span class="typed" id="demoTyped"></span><span class="ph">Ask anything…</span><span class="k"><kbd>Ctrl</kbd><kbd>M</kbd></span></div>
         </div>
@@ -1042,7 +1048,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
       </div>
     </div>
     <div class="stats">
-      <div class="stat rv"><b data-count="355">355</b><span>features built in</span></div>
+      <div class="stat rv"><b data-count="3">3</b><span>of your computers on one licence</span></div>
       <div class="stat rv" style="--d:1"><b data-count="18">18</b><span>workspaces in one window</span></div>
       <div class="stat rv" style="--d:2"><b data-count="9">9</b><span>ways to run AI: local or 8 clouds</span></div>
       <div class="stat rv" style="--d:3"><b>0</b><span>of your chats ever reach us</span></div>
@@ -1137,7 +1143,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
       <a class="shot rv" style="--d:1" href="#tour-agenthub"><span class="shot-pic"><img src="img/tour-agenthub-sm.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="ClavexisAI agent hub with 34 specialist agents"><span class="shot-n">5 points</span></span><b>Agent hub</b><span>34 specialists, one click each</span></a>
       <a class="shot rv" style="--d:2" href="#tour-briefing"><span class="shot-pic"><img src="img/tour-briefing-sm.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="ClavexisAI daily briefing with weather, tasks and an AI summary"><span class="shot-n">5 points</span></span><b>Briefing</b><span>Your day, summed up</span></a>
     </div>
-    <p class="center" style="margin-top:1.8rem"><a class="btn btn-primary btn-lg shine" href="#tour"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Take the full tour: 15 screens</a></p>
+    <p class="center" style="margin-top:1.8rem"><a class="btn btn-primary btn-lg shine" href="#tour"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Take the full tour: 16 screens</a></p>
   </div>
 
   <div class="wrap section" id="uses">
@@ -1168,6 +1174,20 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
     </div>
   </div>
 
+  <div class="wrap section" id="why">
+    <div class="sec-head rv"><span class="eyebrow">Why ClavexisAI?</span><h2>Free and private when you want it. <span class="grad-text">The big models when you need them.</span></h2><p class="lede">Run free AI on your own computer, plug in your own API key, or use both. The tools and the memory stay the same.</p></div>
+    <div class="table-wrap rv"><table class="t">
+      <tr><th></th><th>ClavexisAI</th><th>A typical cloud AI subscription</th></tr>
+      <tr><td>Where the AI runs</td><td data-label="ClavexisAI">On your computer, or with your own key from 8 providers</td><td data-label="Cloud subscription">On the company's servers</td></tr>
+      <tr><td>Your chats</td><td data-label="ClavexisAI">Saved on your computer. We never receive them</td><td data-label="Cloud subscription">Saved in your account with that company</td></tr>
+      <tr><td>Without internet</td><td data-label="ClavexisAI">Local AI keeps working, for up to 3 weeks at a time</td><td data-label="Cloud subscription">Stops working</td></tr>
+      <tr><td>Message limits</td><td data-label="ClavexisAI">None from us</td><td data-label="Cloud subscription">Usually limited by plan</td></tr>
+      <tr><td>Paying</td><td data-label="ClavexisAI">From $4.99 a month with no auto-renewal, or $149 once</td><td data-label="Cloud subscription">Every month, until you cancel</td></tr>
+      <tr><td>Speed and brainpower</td><td data-label="ClavexisAI">Local AI is slower and less capable. With a key, you get the model you choose</td><td data-label="Cloud subscription">Fast, with that company's biggest models</td></tr>
+    </table></div>
+    <p class="small dim" style="margin-top:1rem">An API key is separate from a ChatGPT Plus or Claude Pro plan. You pay that provider for what you use, and messages sent with a key go to that provider. <a href="#faq">More questions</a></p>
+  </div>
+
   <div class="wrap section" id="privacy">
     <div class="sec-head center rv"><span class="eyebrow">Private by design</span><h2>Your chats <span class="grad-text">never reach us.</span></h2><p class="lede">Switch between the two ways to run AI and watch where your words go.</p></div>
     <div class="flow rv" id="flow" data-mode="local">
@@ -1180,7 +1200,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
           <div class="node store"><div class="node-h"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><b>ClavexisAI store</b></div><span class="small dim">Your account, orders and licence. Never your chats.</span></div>
         </div>
       </div>
-      <p class="flow-cap" id="flowCap" aria-live="polite">With local AI the model runs on your computer, so nothing you type leaves it. It works offline too.</p>
+      <p class="flow-cap" id="flowCap" aria-live="polite">With local AI the model runs on your computer, so your chats stay on it. It works offline too. If you ask for a web search, only the search goes online.</p>
       <div class="ledger">
         <div><h3>Stays on your computer</h3><ul><li>Chats and the memory</li><li>Photos and files you attach</li><li>Email, calendars and contacts</li><li>Your settings and API keys</li></ul></div>
         <div><h3>What we receive</h3><ul><li>Your store account: name, email, a hashed password</li><li>Orders and invoices</li><li>Licence activations: an anonymous device ID, device name, app version</li><li>Early access emails</li></ul><p class="small dim">No advertising or tracking cookies. <a href="#docs-privacy">Full details</a></p></div>
@@ -1201,7 +1221,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
       <div class="calc-out" aria-live="polite">
         <span class="eyebrow">You pay about</span>
         <div class="calc-big"><span id="calcYear">$624</span><small>a year</small></div>
-        <div class="bars"><div class="bar-row"><span>Your subscriptions, one year</span><i></i></div><div class="bar-row cx"><span>ClavexisAI lifetime, $99 once</span><i id="calcBar" style="--w:16%"></i></div></div>
+        <div class="bars"><div class="bar-row"><span>Your subscriptions, one year</span><i></i></div><div class="bar-row cx"><span>ClavexisAI lifetime, $149 once</span><i id="calcBar" style="--w:16%"></i></div></div>
         <p class="calc-note" id="calcNote">Pays for itself in about 2 months.</p>
         <a class="btn btn-primary shine" href="#pricing" style="justify-self:start">See pricing</a>
       </div>
@@ -1222,14 +1242,14 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
   <div class="wrap section" id="whatsnew">
     <div class="sec-head rv"><span class="eyebrow">New in this version</span><h2>Just added.</h2></div>
     <div class="news">
-      <article class="news-card rv"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg><h3>Ask about your photos</h3><p>Local AI reads a photo in about 10 seconds. Look closer takes 1-2 minutes for fine detail.</p></article>
-      <article class="news-card rv" style="--d:1"><svg class="ic" aria-hidden="true"><use href="#i-wand"/></svg><h3>Edit and make pictures</h3><p>Remove backgrounds, upscale, erase, or "draw a lighthouse at sunset", right in the chat.</p></article>
-      <article class="news-card rv" style="--d:2"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg><h3>Dictate into any app</h3><p>Ctrl+Alt+D on Windows. Filler words removed, punctuation added, all on your computer.</p></article>
-      <article class="news-card rv" style="--d:3"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><h3>Search every chat</h3><p>Finds any word in any conversation and opens the chat at that message.</p></article>
-      <article class="news-card rv"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><h3>Your calendar in chat</h3><p>Google, Outlook or Apple calendars. Ask "am I free on Friday afternoon?".</p></article>
-      <article class="news-card rv" style="--d:1"><svg class="ic" aria-hidden="true"><use href="#i-plug"/></svg><h3>Connect your own tools</h3><p>MCP tool servers in chat, plus a local OpenAI-compatible address for your scripts.</p></article>
-      <article class="news-card rv" style="--d:2"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><h3>Study mode and Listen</h3><p>A tutor that checks you understood, and two-voice audio overviews of any answer.</p></article>
-      <article class="news-card rv" style="--d:3"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><h3>Canvas, Compare, Think harder</h3><p>Edit answers beside the chat, ask a second model, or give hard questions more thought.</p></article>
+      <article class="news-card rv"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg><h3>Code agent</h3><p>Give it a job in your project: it reads the files, edits them and runs the tests. You choose when it asks first.</p></article>
+      <article class="news-card rv" style="--d:1"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><h3>News you follow</h3><p>Pick your topics. It checks news sites, Mastodon and Hacker News and shows what's new about them.</p></article>
+      <article class="news-card rv" style="--d:2"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><h3>Weather, built in</h3><p>Hourly and 7-day forecasts from MET Norway for any town. No account, no key.</p></article>
+      <article class="news-card rv" style="--d:3"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><h3>Your markets</h3><p>Stocks and crypto beside the chat, with your own free Finnhub, Alpha Vantage or CoinGecko key.</p></article>
+      <article class="news-card rv"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><h3>Widgets</h3><p>Notes and a calendar you can mark, right on your Briefing page.</p></article>
+      <article class="news-card rv" style="--d:1"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><h3>Places near you</h3><p>"Gym nearby" or "cafes in Pune" finds real places on OpenStreetMap, with a map.</p></article>
+      <article class="news-card rv" style="--d:2"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg><h3>Updates itself</h3><p>New versions arrive as small signed updates, a few MB each. No reinstalling.</p></article>
+      <article class="news-card rv" style="--d:3"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg><h3>Knows your PC</h3><p>Ask "why is my laptop slow?" and it looks at your computer to answer. Choose how much it sees.</p></article>
     </div>
   </div>
 
@@ -1238,13 +1258,13 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
       <div class="cta-in" data-live>
         <span class="eyebrow">Pay once. Own it.</span>
         <h2>Every AI tool. <span class="grad-text">One app.</span></h2>
-        <p class="lede"><span data-usd="$25" data-inr="₹2,099">$25</span> a month or <span data-usd="$99" data-inr="₹8,499">$99</span> once for life. One licence covers 3 of your computers.</p>
+        <p class="lede">From <span data-usd="$4.99" data-inr="₹449">$4.99</span> a month, or <span data-usd="$149" data-inr="₹12,999">$149</span> once for life. One licence covers 3 of your computers.</p>
         <div class="btn-row"><a class="btn btn-primary btn-lg shine" href="#download"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg><span data-os-label>Download ClavexisAI</span></a><a class="btn btn-ghost btn-lg" href="#pricing">See pricing</a></div>
       </div>
       <div class="cta-in" data-ea>
         <span class="eyebrow">Early access</span>
         <h2>Be first <span class="grad-text">to get it.</span></h2>
-        <p class="lede">Add your email and we'll write once, on launch day, with the download link. Then <span data-usd="$25" data-inr="₹2,099">$25</span> a month or <span data-usd="$99" data-inr="₹8,499">$99</span> once for life, on up to 3 of your computers.</p>
+        <p class="lede">Add your email and we'll write once, on launch day, with the download link. Then from <span data-usd="$4.99" data-inr="₹449">$4.99</span> a month, or lifetime for <span data-usd="$99" data-inr="₹8,999">$99</span> in launch week (then <span data-usd="$149" data-inr="₹12,999">$149</span>), on up to 3 of your computers.</p>
         <form class="ea-form" data-ea-form><label class="search"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><input type="email" name="email" placeholder="you@example.com" autocomplete="email" required aria-label="Your email"></label><button class="btn btn-primary btn-lg shine" type="submit">Get early access</button></form>
         <p class="ea-msg" data-ea-msg aria-live="polite"></p>
       </div>
@@ -1322,7 +1342,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
         </div>
       </div>
     </div>
-    <p class="small dim center tour-note">Captured from the real app on 27 October 2026 at 1600 × 1000, with twice the detail kept for zooming. The local models did the work: Llama 3.2 3B wrote the chat and the briefing, and SD-Turbo made the picture.</p>
+    <p class="small dim center tour-note">Captured from the real app on 27 October 2026 at 1600 × 1000, with twice the detail kept for zooming. The local models did the work: the chat and the briefing were written by the default model at the time (Llama 3.2 3B; new installs now use Qwen 3.5 4B), and SD-Turbo made the picture.</p>
   </div>
 </section>
 
@@ -1362,18 +1382,33 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
       <p class="small dim" id="curNote" aria-live="polite">Prices in US dollars, paid by card. Any sales tax or VAT is shown at checkout. In&nbsp;India? Switch to ₹&nbsp;INR to pay by UPI.</p>
       <div class="cur-pick"><span class="small dim" id="curLbl">Currency</span><div class="seg" id="curSeg" role="radiogroup" aria-labelledby="curLbl"><span class="seg-thumb"></span><button type="button" role="radio" aria-checked="true" data-v="usd">$ USD</button><button type="button" role="radio" aria-checked="false" data-v="inr" tabindex="-1">₹ INR</button></div></div>
     </div>
-    <div class="plans3">
+    <div class="plans3 plans4">
       <div class="plan rv">
         <div class="plan-name"><h3>Monthly</h3><span class="chip">no auto-renew</span></div>
-        <div class="price"><b data-inr="₹2,099" data-usd="$25">$25</b><small>a month</small></div>
+        <div class="price"><b data-inr="₹449" data-usd="$4.99">$4.99</b><small>a month</small></div>
         <ul><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Every feature and workspace</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Up to 3 of your computers</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Paid one month at a time</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Another month extends the same key</li></ul>
-        <a class="btn btn-ghost" href="https://ai.clavexis.com/checkout?plan=full&amp;kind=monthly" data-live>Buy a month</a>
+        <a class="btn btn-ghost" href="https://ai.clavexis.com/checkout?plan=full&amp;kind=subscription&amp;months=1" data-live>Buy a month</a>
         <a class="btn btn-ghost" href="#early-access" data-ea>Get early access</a>
       </div>
-      <div class="plan best rv" style="--d:1">
-        <span class="ribbon">Best value</span>
-        <div class="plan-name"><h3>Lifetime</h3><span class="chip local">pays for itself in ~4 months</span></div>
-        <div class="price"><b data-inr="₹8,499" data-usd="$99">$99</b><small>once</small></div>
+      <div class="plan rv" style="--d:1">
+        <div class="plan-name"><h3>6 months</h3><span class="chip" data-usd="save 37%" data-inr="save 37%">save 37%</span></div>
+        <div class="price"><b data-inr="₹1,699" data-usd="$19">$19</b><small>for 6 months</small></div>
+        <ul><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Every feature and workspace</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Up to 3 of your computers</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>About <span data-usd="$3.17" data-inr="₹283">$3.17</span> a month</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Paid up front, no auto-renew</li></ul>
+        <a class="btn btn-ghost" href="https://ai.clavexis.com/checkout?plan=full&amp;kind=subscription&amp;months=6" data-live>Buy 6 months</a>
+        <a class="btn btn-ghost" href="#early-access" data-ea>Get early access</a>
+      </div>
+      <div class="plan rv" style="--d:2">
+        <div class="plan-name"><h3>12 months</h3><span class="chip" data-usd="save 42%" data-inr="save 44%">save 42%</span></div>
+        <div class="price"><b data-inr="₹2,999" data-usd="$35">$35</b><small>for 12 months</small></div>
+        <ul><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Every feature and workspace</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Up to 3 of your computers</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>About <span data-usd="$2.92" data-inr="₹250">$2.92</span> a month</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Paid up front, no auto-renew</li></ul>
+        <a class="btn btn-ghost" href="https://ai.clavexis.com/checkout?plan=full&amp;kind=subscription&amp;months=12" data-live>Buy 12 months</a>
+        <a class="btn btn-ghost" href="#early-access" data-ea>Get early access</a>
+      </div>
+      <div class="plan best rv" style="--d:3">
+        <span class="ribbon" data-life-ribbon>Best value</span>
+        <div class="plan-name"><h3>Lifetime</h3><span class="chip local">no renewals, ever</span></div>
+        <div class="price"><del data-launch-was hidden data-inr="₹12,999" data-usd="$149">$149</del><b data-life data-inr="₹12,999" data-usd="$149">$149</b><small>once</small></div>
+        <p class="small launch-note" data-launch-note hidden></p>
         <ul><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Every feature and workspace</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Up to 3 of your computers</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Version 1 and all its updates</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>No renewals, ever</li></ul>
         <a class="btn btn-primary shine" href="https://ai.clavexis.com/checkout?plan=full&amp;kind=lifetime" data-live>Buy lifetime</a>
         <a class="btn btn-primary shine" href="#early-access" data-ea>Get early access</a>
@@ -1459,19 +1494,19 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
     <div class="section">
       <div class="ai-steps">
         <div>
-          <div class="sec-head rv" style="margin-bottom:1.6rem"><span class="eyebrow">Recommended</span><h2>Free, private AI <span class="grad-text">on your computer</span></h2><p class="lede">ClavexisAI works with no API key by running a model through the free Ollama app. Nothing you type leaves your computer.</p></div>
+          <div class="sec-head rv" style="margin-bottom:1.6rem"><span class="eyebrow">Recommended</span><h2>Free, private AI <span class="grad-text">on your computer</span></h2><p class="lede">ClavexisAI works with no API key by running a model through the free Ollama app. Your chats stay on your computer.</p></div>
           <ol class="steps prose" style="max-width:none">
             <li><div><h3>Install Ollama</h3><p>From <a href="https://ollama.com/download">ollama.com/download</a>.</p></div></li>
-            <li><div><h3>Download the everyday model (about 2 GB)</h3><div class="cmd"><code>ollama pull llama3.2:3b</code><button class="copy" type="button">Copy</button></div></div></li>
-            <li><div><h3>Optional: a stronger model</h3><p>With 16 GB of memory (about 4.7 GB):</p><div class="cmd"><code>ollama pull qwen2.5:7b</code><button class="copy" type="button">Copy</button></div></div></li>
+            <li><div><h3>Download the everyday model (about 2.6 GB)</h3><p>Qwen3.5 4B: chat, photos and tools in one small model.</p><div class="cmd"><code>ollama pull qwen3.5:4b</code><button class="copy" type="button">Copy</button></div></div></li>
+            <li><div><h3>Optional: a helper for maths and code</h3><p>With 16 GB of memory (about 4.7 GB). ClavexisAI uses it for maths, code and actions:</p><div class="cmd"><code>ollama pull qwen2.5:7b</code><button class="copy" type="button">Copy</button></div></div></li>
             <li><div><h3>That's it</h3><p>ClavexisAI starts Ollama by itself and picks the right model for each job.</p></div></li>
           </ol>
         </div>
         <div class="term rv" data-anim aria-hidden="true">
           <div class="term-bar"><i></i><i></i><i></i><span>Terminal</span></div>
-<pre class="term-body"><span class="pr">$</span> <span class="tcmd">ollama pull llama3.2:3b</span>
+<pre class="term-body"><span class="pr">$</span> <span class="tcmd">ollama pull qwen3.5:4b</span>
 <span class="tl1 dimt">pulling manifest</span>
-<span class="tl2">pulling model  <span class="tbar"><i></i></span> 2.0 GB</span>
+<span class="tl2">pulling model  <span class="tbar"><i></i></span> 2.6 GB</span>
 <span class="tl3 dimt">verifying sha256 digest</span>
 <span class="tl4 okt">success</span></pre>
         </div>
@@ -1530,7 +1565,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
           <li><div><h3>Install (2 minutes)</h3><p><strong>Windows:</strong> run the installer. If Windows warns you, click <strong>More info → Run anyway</strong>, then <strong>Next → Install</strong>. <strong>Mac / Linux:</strong> unpack the download and run <code>./clavexisai.sh</code>.</p></div></li>
           <li><div><h3>Create your account (1 minute)</h3><p>The first account on a computer is its owner. Pick a strong password, and turn on two-step login later in account settings.</p></div></li>
           <li><div><h3>Activate your licence (30 seconds)</h3><p>On the lock screen, paste the key from your email or your account and press <strong>Activate</strong>.</p></div></li>
-          <li><div><h3>Pick your AI (3 minutes)</h3><p>Install Ollama and run <code>ollama pull llama3.2:3b</code> for free, private AI. Or add a cloud key in <strong>Settings → AI &amp; Model → Cloud AI keys</strong> and press <strong>Test</strong>.</p></div></li>
+          <li><div><h3>Pick your AI (3 minutes)</h3><p>Install Ollama and run <code>ollama pull qwen3.5:4b</code> for free, private AI. Or add a cloud key in <strong>Settings → AI &amp; Model → Cloud AI keys</strong> and press <strong>Test</strong>.</p></div></li>
           <li><div><h3>Try five things (3 minutes)</h3><ul><li>Ask anything in Chat. The answer says which model wrote it.</li><li>Attach a photo of a receipt and ask about it.</li><li>With a photo attached, type "remove the background".</li><li>On Windows, press <kbd>Ctrl</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>D</kbd> in any app and talk.</li><li>Ask for research on any topic, and check the numbered sources.</li></ul></div></li>
         </ol>
       </article>
@@ -1540,8 +1575,8 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
         <p>Every answer is labelled with the model that wrote it and whether it ran on your computer or in the cloud, so you always know where your words went.</p>
         <div class="table-wrap"><table class="t">
           <tr><th>Option</th><th>Cost</th><th>Privacy</th><th>Speed on a laptop</th></tr>
-          <tr><td>Local: llama3.2:3b</td><td data-label="Cost">Free</td><td data-label="Privacy">Never leaves your computer</td><td data-label="Speed">Seconds for short answers, 1-2 min for long reports</td></tr>
-          <tr><td>Local: qwen2.5:7b</td><td data-label="Cost">Free</td><td data-label="Privacy">Never leaves your computer</td><td data-label="Speed">Slower; better at hard tasks; needs 16 GB</td></tr>
+          <tr><td>Local: qwen3.5:4b</td><td data-label="Cost">Free</td><td data-label="Privacy">Chats stay on your computer</td><td data-label="Speed">Seconds for short answers, 1-2 min for long reports</td></tr>
+          <tr><td>Local: qwen2.5:7b</td><td data-label="Cost">Free</td><td data-label="Privacy">Chats stay on your computer</td><td data-label="Speed">Slower; better at hard tasks; needs 16 GB</td></tr>
           <tr><td>Your cloud key</td><td data-label="Cost">You pay the provider</td><td data-label="Privacy">Goes straight to that provider</td><td data-label="Speed">Fast</td></tr>
         </table></div>
         <h3>Adding a cloud key</h3>
@@ -1676,7 +1711,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
         <tr><th>Fact</th><th>Detail</th></tr>
         <tr><td>Maker</td><td>Clavexis, independent solo developer</td></tr>
         <tr><td>Platforms</td><td>Windows 10/11, macOS 12+, Linux (64-bit); extension for Chrome, Edge, Brave, Opera</td></tr>
-        <tr><td>Price</td><td>$25/month or $99 lifetime (in India also ₹2,099 / ₹8,499). 3 computers per licence</td></tr>
+        <tr><td>Price</td><td>$4.99 a month, $19 for 6 months, $35 for 12 months, or $149 lifetime ($99 in launch week). In India also ₹449 / ₹1,699 / ₹2,999 / ₹12,999 (₹8,999 in launch week). 3 computers per licence</td></tr>
         <tr><td>AI</td><td>Local through Ollama, or the user's own key from 8 cloud providers</td></tr>
         <tr><td>Privacy</td><td>Runs locally; the developer never receives chats, files or photos</td></tr>
         <tr><td>Needs</td><td>8 GB of memory (16 GB recommended), no graphics card</td></tr>
@@ -1913,7 +1948,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
   var SCN=[
     {user:"What did I spend here, and on what?",att:"receipt.jpg · 1.2 MB",
      ans:'<p>You spent <strong>$29.70</strong> at a stationery shop on 24 Oct:</p><table><tr><td>Notebooks ×4</td><td>$12.00</td></tr><tr><td>Gel pens, pack of 10</td><td>$6.50</td></tr><tr><td>Geometry set</td><td>$9.00</td></tr><tr><td>Sales tax 8%</td><td>$2.20</td></tr></table>',
-     chips:'<span class="chip local">● on this computer</span><span class="chip">Llama 3.2 3B</span><span>photo read by SmolVLM2 · 9.6 s</span>'},
+     chips:'<span class="chip local">● on this computer</span><span class="chip">Qwen 3.5 4B</span><span>photo read by SmolVLM2 · 9.6 s</span>'},
     {user:"Find the cheapest ways to learn Python, with sources",
      ans:'<p>Three good options that cost nothing:</p><ol><li>The official Python tutorial, free to read online <sup>[1]</sup></li><li>Free university course videos, like Harvard\'s CS50P <sup>[2]</sup></li><li>Practice sites with small daily exercises <sup>[3]</sup></li></ol><p class="srcs">[1] docs.python.org · [2] cs50.harvard.edu · [3] two practice sites compared</p>',
      chips:'<span class="chip local">● on this computer</span><span class="chip">Qwen 2.5 7B</span><span>3 sources cited</span>'},
@@ -1988,7 +2023,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
       [37,81,"Ask anything","Type, attach a file, take a photo with Camera or use Lens to ask about anything on your screen. Press the mic to talk instead."],
       [69,9,"Answer styles","Auto, Code, Creative, Precise, Casual or Pro, one click each."],
       [98,32,"Quick panels","Weather, markets, a map, your tasks, focus mode and more, without leaving the chat."]]},
-    {id:"chat",n:"Chat",ic:"chat",s:"A real answer from local AI",d:"A real conversation. Llama 3.2 3B wrote this answer on the laptop itself: no cloud and no cost.",p:[
+    {id:"chat",n:"Chat",ic:"chat",s:"A real answer from local AI",d:"A real conversation, written on the laptop itself: no cloud and no cost. (Captured in October with the earlier default model; new installs use Qwen 3.5 4B.)",p:[
       [60,22,"Your question","Plain words are enough. This one asked for a short, cheap 3-day trip to Lisbon."],
       [42.5,38,"An answer you can scan","Headings, lists and the places in bold. Every chat can be exported."],
       [88,79,"It spots the next step","It found a to-do in the plan and suggests it: book budget flights by Friday. Act on it, dismiss it or ask why."],
@@ -2003,11 +2038,19 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
       [16,53.6,"Edit a photo","The photo editor removes or replaces backgrounds, erases objects, upscales, crops and rotates."],
       [88,51,"Full control if you want it","Steps, CFG, seed, sampler and upscaler, plus LoRAs and ControlNet."]]},
     {id:"code",n:"Code",ic:"code",s:"An editor with AI built in",d:"A full coding workspace: your files, an editor, a terminal and an AI assistant that reads your code.",p:[
-      [50,12.8,"One-click AI actions","Explain, Review, Fix, Optimize, Refactor, write tests, document, convert, and scan for security or speed problems."],
-      [40,8.5,"Run, debug, build","Pick the language, then run, debug, build or deploy from the toolbar. Your git branch is shown too."],
-      [21,23.5,"Your project","Open a folder and its files appear in the Explorer."],
-      [86,17,"AI Assistant","Ask about your code here. The result of each action appears in this panel."],
-      [40,84,"A safe terminal","Built in, and limited to a safe list of commands such as git, ls and pytest."]]},
+      [50,6.8,"One-click AI actions","Explain, Review, Fix, Optimize, Refactor, write tests, document, convert, and scan for security or speed problems."],
+      [30.5,2.4,"Run, debug, build","Pick the language, then run, debug, build or deploy from the toolbar. Your git branch is shown too."],
+      [10,17.6,"Your project","Open a folder and its files appear in the Explorer."],
+      [85,10.7,"AI Assistant","Ask about your code here. The result of each action appears in this panel."],
+      [40,80.3,"A safe terminal","Built in, and limited to a safe list of commands such as git, ls and pytest."]]},
+    {id:"codeagent",n:"Code agent",ic:"agent",s:"Give it a job, it does the whole thing",d:"A real job from a test run: the 7B model on the laptop itself found and fixed two bugs in an invoice module, then ran the tests until they passed. It took about 16 minutes on this laptop; a cloud model with your key is much faster.",p:[
+      [8.3,2.4,"Editor or Agent","One switch at the top of Code. The editor stays as it is; the Agent does whole jobs for you."],
+      [30,10.2,"The job and how it runs","Your request, the model (here qwen2.5:7b on this computer), how much it may do on its own, the project folder and the steps used."],
+      [31,14.4,"Six views","Transcript, Plan, Changes, Terminal, Files and Context, with the time and cost of every step."],
+      [32.5,47.2,"Every change as a diff","The exact lines it changed. In Ask every time mode each edit and command waits for your OK first."],
+      [21,70.4,"It runs the tests itself","It ran the project's own tests to check its work: 4 passed. Files you told it not to touch stay locked."],
+      [93.2,10.2,"Undo the whole job","Every file it changed goes back as it was, or revert just one."],
+      [32.5,82.4,"Done, with a summary","What it did and which files changed. Ask a follow-up underneath and it carries on."]]},
     {id:"research",n:"Research",ic:"search",s:"Reports that cite their sources",d:"Ask a question and it searches the web, reads the top results and writes a report that cites every page it used.",p:[
       [33,37,"Ask, then add sources","Type your question, and attach a PDF or a website if you want them included."],
       [24,63,"Choose the depth","Deep dive, academic papers, the latest web, market, news, or a side-by-side comparison."],
@@ -2031,7 +2074,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
       [88,19,"Focus score","A quick score for how your day is going."],
       [40,43,"Live numbers","The time, the weather, upcoming events, important emails, and pending and finished tasks."],
       [30,72,"AI daily summary","Priorities, risks, a reminder and a tip, written by local AI. Press Regenerate for a fresh one."],
-      [62,66,"Weather","From Open-Meteo for the city you choose, with no account."]]},
+      [62,66,"Weather","From MET Norway for the city you choose, with no account."]]},
     {id:"tasks",n:"Tasks",ic:"check",s:"Type it and it's planned",d:"A task list that understands plain language, with a board, a calendar and an AI planner.",p:[
       [33,18,"Add tasks in plain words","“Send invoice to Acme friday #finance high” picks up the day, the tag and the priority."],
       [23,33,"Board","Drag tasks from To do to In progress to Done."],
@@ -2069,7 +2112,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
       [41.5,72,"One key, many models","OpenRouter gives you hundreds of models with a single key."]]},
     {id:"privacy",n:"First start",ic:"shield",s:"Set up in about a minute",d:"The first start asks a few questions, lets you choose permissions and shows exactly where your data goes.",p:[
       [44,39,"Your data stays here","Conversations, memories and your profile are kept in a local database on your computer."],
-      [49,58,"Everything that goes online","Weather from Open-Meteo, news from BBC RSS and stocks from Yahoo Finance. Local AI makes no network calls."],
+      [49,58,"Everything that goes online","Weather from MET Norway, news from Wikipedia and the open web, and stock and crypto prices with your own free key. Local AI makes no network calls."],
       [50,69,"Agree once","Tick the box and carry on. The microphone, camera, location and notifications are each your choice."],
       [41,30,"Four short steps","About you, permissions, privacy, done."]]}
   ];
@@ -2238,7 +2281,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
     var c=v==="cloud"; flow.setAttribute("data-mode",v); $("#wireAiEl").classList.toggle("on",c);
     $("#wireAi").textContent=c?"your messages, straight to them":"nothing: the AI runs here";
     $("#provState").textContent=c?"Gets your messages":"Not used";
-    $("#flowCap").textContent=c?"With your own key, your messages go from your computer straight to that provider, under its own privacy policy. They never pass through us.":"With local AI the model runs on your computer, so nothing you type leaves it. It works offline too.";
+    $("#flowCap").textContent=c?"With your own key, your messages go from your computer straight to that provider, under its own privacy policy. They never pass through us.":"With local AI the model runs on your computer, so your chats stay on it. It works offline too. If you ask for a web search, only the search goes online.";
   });
 
   /* ── savings calculator ── */
@@ -2246,8 +2289,8 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
     var m=0; $$(".calc-row").forEach(function(r){var c=$('input[type="checkbox"]',r),n=$('input[type="number"]',r);r.classList.toggle("off",!c.checked);if(c.checked)m+=Math.max(0,parseFloat(n.value)||0)});
     var y=m*12, big=$("#calcYear"), txt="$"+Math.round(y).toLocaleString("en-US");
     if(big.textContent!==txt){big.textContent=txt;restart(big,"flip")}
-    $("#calcBar").style.setProperty("--w",(y>0?Math.max(3,Math.min(100,99/y*100)):100)+"%");
-    $("#calcNote").textContent=m<=0?"Tick what you pay for to compare.":m>=99?"Pays for itself in the first month.":"Pays for itself in about "+Math.ceil(99/m)+" months.";
+    $("#calcBar").style.setProperty("--w",(y>0?Math.max(3,Math.min(100,149/y*100)):100)+"%");
+    $("#calcNote").textContent=m<=0?"Tick what you pay for to compare.":m>=149?"Pays for itself in the first month.":"Pays for itself in about "+Math.ceil(149/m)+" months.";
   }
   $$("#calcList input").forEach(function(i){i.addEventListener("input",calc);i.addEventListener("change",calc)});
   calc();
@@ -2272,6 +2315,30 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
     $("#curNote").textContent=v==="inr"?"Prices in Indian rupees, including taxes. Pay by UPI or bank transfer.":"Prices in US dollars, paid by card. Any sales tax or VAT is shown at checkout. In India? Switch to ₹ INR to pay by UPI.";
   }
   seg($("#curSeg"),function(v){store.set("cx-currency",v);setCur(v,true)}).pick(cur,true); setCur(cur,false);
+
+  /* ── lifetime launch price (7 Dec 2026): shown only while the store's plans say launch week is on
+     (launch_until, India time). Before launch the card says what launch week will cost; if the plans can't be read,
+     the regular price stays (never a price that has ended). */
+  (function(){
+    var b=$("[data-life]"),was=$("[data-launch-was]"),note=$("[data-launch-note]"),rib=$("[data-life-ribbon]");
+    if(!b||!note)return;
+    var usdF=function(n){return "$"+n},inrF=function(n){return "₹"+Number(n).toLocaleString("en-IN")};
+    function pair(u,i){return '<span data-usd="'+u+'" data-inr="'+i+'">'+(cur==="inr"?i:u)+'</span>'}
+    function apply(p){
+      var L=(p&&p.launch)||{lifetime:8999,usd_lifetime:99},lu=usdF(L.usd_lifetime),li=inrF(L.lifetime);
+      var ru=usdF(p&&p.usd_lifetime_regular||149),ri=inrF(p&&p.lifetime_regular||12999);
+      if(window.CX_EARLY_ACCESS){note.innerHTML="Launch week: "+pair(lu,li)+" for the first 7 days.";note.hidden=false;return}
+      var until=p&&p.launch_until,end=until?Date.parse(until+"T00:00:00+05:30")+864e5:0;
+      if(!(until&&L.lifetime&&Date.now()<end))return;
+      b.setAttribute("data-usd",lu);b.setAttribute("data-inr",li);was.hidden=false;if(rib)rib.textContent="Launch price";
+      var d=new Date(until+"T12:00:00+05:30").toLocaleDateString(undefined,{day:"numeric",month:"long"});
+      note.innerHTML="Launch price until "+d+", then "+pair(ru,ri)+".";note.hidden=false;setCur(cur,false);
+    }
+    var api=(($('meta[name="cx-api"]')||{}).content||"https://api.clavexis.com").replace(/\/$/,"");
+    function get(u){return fetch(u,{headers:{Accept:"application/json"}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(!d||!d.plans||!d.plans[0])throw 0;return d.plans[0]})}
+    if(window.CX_EARLY_ACCESS){apply(null);return}
+    get(api+"/api/plans").catch(function(){return get("/static-api/api/plans.json")}).then(apply,function(){});
+  })();
 
   /* ── this device: its download first; phones get a link to send to their computer ── */
   if(names[OS]){
@@ -2378,7 +2445,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
     ["The basics",[
       ["What is ClavexisAI?","One desktop app for the AI tools people usually pay for separately: chat, a code workspace, research with sources, an agent that does tasks, picture editing, dictation, email and calendars. They all share one memory, and it runs on your own computer."],
       ["Who makes it?","Clavexis, an independent solo developer. There's no big company behind it, and you can email the person who built it at <span class='mono'>contact@clavexis.com</span>."],
-      ["Which AI does it use?","You choose. <strong>Free local AI</strong> through the free Ollama app, where nothing you type leaves your computer. Or <strong>your own cloud key</strong>: OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek, Mistral, Groq or xAI, paid to that provider directly. Every answer says which model wrote it and where it ran."],
+      ["Which AI does it use?","You choose. <strong>Free local AI</strong> through the free Ollama app, where your chats stay on your computer. Or <strong>your own cloud key</strong>: OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek, Mistral, Groq or xAI, paid to that provider directly. Every answer says which model wrote it and where it ran."],
       ["Is it a ChatGPT replacement?","For many everyday jobs, yes: writing, questions, summaries, code help and photos. On an ordinary laptop, local AI is slower and less capable than the biggest cloud models, so add your own key if you want cloud speed and quality, and use both."],
       ["Does it work offline?","Yes, with local AI. You need the internet to download it, to activate it, and for anything online: web research, email, calendars and cloud models. After activation it keeps working for up to <strong>3 weeks</strong> without internet."]
     ].concat(window.CX_EARLY_ACCESS?[
@@ -2386,11 +2453,13 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
     ]:[])],
     ["Prices and paying",[
       ["Can I try it first?","There's no free trial. The <a href='#tour'>tour</a> shows every screen of the real app, and if ClavexisAI doesn't work on your computer as described and we can't fix it, you get your money back.",1],
-      ["How much does it cost?","<strong>Monthly:</strong> $25, one month at a time. <strong>Lifetime:</strong> $99, paid once. Both include every feature with no message limits. In India you can pay in rupees instead: ₹2,099 or ₹8,499, including taxes.",1],
-      ["Does monthly renew automatically?","No. You pay for one month up front. Buy another month and it extends your existing key. There's nothing to cancel.",1],
+      ["How much does it cost?","<strong>Monthly:</strong> $4.99. <strong>6 months:</strong> $19. <strong>12 months:</strong> $35. <strong>Lifetime:</strong> $149, paid once ($99 in launch week). Every plan includes every feature with no message limits. In India you can pay in rupees instead: ₹449, ₹1,699, ₹2,999 or ₹12,999 (₹8,999 in launch week), including taxes.",1],
+      ["Do the plans renew automatically?","No. You pay for 1, 6 or 12 months up front. Buy more time and it extends your existing key. There's nothing to cancel.",1],
       ["What does lifetime include?","One payment, no end date: everything in ClavexisAI version 1 and all its updates."],
       ["How do I pay?","<strong>By card</strong> at checkout, in US dollars. Your key appears within seconds, on the checkout page and in your email. <strong>In India</strong> you can also pay in rupees by UPI (scan the QR code with any UPI app) or bank transfer, then enter the transaction reference. We check those by hand, so the key arrives within a few business hours.",1],
       ["Do I pay for the AI on top?","Not to us. Local AI is free. With your own cloud key, you pay that provider directly for what you use.",1],
+      ["Can I use my ChatGPT Plus or Claude Pro subscription?","Not directly. Those plans are for the provider's own apps. ClavexisAI needs an <strong>API key</strong>, which you create on the provider's developer site and which is normally billed separately, by how much you use. You don't need a key at all if you use the free local AI."],
+      ["Does \"no message limits\" include cloud AI?","We never limit your messages. With your own key, the provider's prices and limits still apply. You can set daily and monthly spending limits in ClavexisAI."],
       ["Is there a refund?","A <strong>full refund within 7 days</strong> of paying, if the key hasn't been activated on any computer. After activation we don't refund, unless the app doesn't work as described and we can't fix it.",1],
       ["Do you send invoices?","Yes. Every paid order has an invoice in your account."]
     ]],
@@ -2401,7 +2470,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
       ["Can I share my licence?","No. A licence is for you or your organisation only. Sharing or republishing the app or key breaks the licence agreement, and the key can be turned off."]
     ]],
     ["Privacy and safety",[
-      ["Do you see my chats?","No. Your chats, photos, files, email, calendars, memory and settings stay on your computer. With a cloud key, messages go straight from your computer to that provider, not through us."],
+      ["Do you see my chats?","No. Your chats, photos, files, email, calendars, memory and settings stay on your computer. With a cloud key, messages go straight from your computer to that provider, not through us. Web searches send the search words to a search engine."],
       ["What do you collect?","Only what the store and licence need: your account, your orders, licence activations (an anonymous device ID, device name, app version) and early access emails. No advertising or tracking cookies."],
       ["Can I delete my data?","Yes. In the app, delete chats or your whole account. For store data, email us. Orders and invoices must be kept 8 years by law; we delete everything else."],
       ["Is there two-step login?","Yes, in the app's account settings, along with your sign-in history. There's also a temporary chat that isn't saved."],
@@ -2416,7 +2485,8 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
       ["Will it keep sending me pop-ups?","Only if you want it to. Reminders (nudges) and AI-written notifications start switched off; turn them on in <strong>Settings → Alerts</strong>. The <strong>Enable notifications</strong> switch there silences every pop-up at once."],
       ["Can it make and edit pictures?","Yes, in chat and on your computer: remove or replace backgrounds, upscale, erase objects, crop, rotate, or \"draw a lighthouse at sunset\"."],
       ["Can I connect my own tools?","Yes: MCP tool servers, and a local OpenAI-compatible API so other apps on your computer can use your ClavexisAI models."],
-      ["How do updates work?","The app tells you when an update is out. Updates are included with both licences."]
+      ["How do updates work?","ClavexisAI checks for a new version when it starts (switch this off in <strong>Settings → Updates</strong>). Most updates are a few MB: press <strong>Install update</strong>, then <strong>Restart now</strong>. No installer to run, and your chats, settings and licence stay as they are. Now and then an update needs new built-in libraries; then the app gives you a full installer to run over your current version. Updates are included with every plan."],
+      ["What if an update doesn't start?","ClavexisAI goes back to the version you had by itself and tells you. Your chats and settings aren't touched."]
     ]]
   ];
   var HELP=[
@@ -2437,9 +2507,9 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
       ["It says my licence needs to go online","The app re-checks about once a week and keeps working 3 weeks offline. Connect to the internet and open the app once."]
     ]],
     ["Local AI (Ollama)",[
-      ["Chat doesn't answer, or says it has no AI model","Install Ollama from ollama.com/download, download the everyday model, then open ClavexisAI again.<div class='cmd'><code>ollama pull llama3.2:3b</code><button class='copy' type='button'>Copy</button></div>"],
+      ["Chat doesn't answer, or says it has no AI model","Install Ollama from ollama.com/download, download the everyday model, then open ClavexisAI again.<div class='cmd'><code>ollama pull qwen3.5:4b</code><button class='copy' type='button'>Copy</button></div>"],
       ["Answers are very slow","Normal for local AI on a laptop: a long report takes a minute or two. Close games and big programs, <strong>plug in the charger</strong> (on battery, Windows slows the processor down), and use the small model. For speed, add a cloud key in <strong>Settings → AI &amp; Model → Cloud AI keys</strong>."],
-      ["My computer runs out of memory","Use only the small model (<code>llama3.2:3b</code>) and skip Look closer on photos. With 8 GB, close other apps first."]
+      ["My computer runs out of memory","Use only the small model (<code>qwen3.5:4b</code>) and skip Look closer on photos. With 8 GB, close other apps first."]
     ]],
     ["Cloud keys, voice and email",[
       ["My cloud key is rejected","Paste it again in <strong>Settings → AI &amp; Model → Cloud AI keys</strong> and press <strong>Test</strong>. Check the provider account has credit or billing on, and that you picked the right provider."],

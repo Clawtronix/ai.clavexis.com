@@ -46,7 +46,17 @@
     return 'windows';
   }
   const inr = (n) => '₹' + Number(n).toLocaleString('en-IN');
-  const usd = (n) => '$' + Number(n).toLocaleString('en-US');
+  // $4.99 and $79.20 with cents, $19 without
+  const usd = (n) => { const v = Number(n); return '$' + v.toLocaleString('en-US', Number.isInteger(v) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  // Today's lifetime price (7 Dec 2026): the launch price until the end of p.launch_until (India time), then the regular
+  // one; decided here too, so a page from an old static copy doesn't keep showing the launch price.
+  function lifetime(p) {
+    const L = p.launch || {}, until = p.launch_until;
+    const end = until ? Date.parse(until + 'T00:00:00+05:30') + 86400000 : 0;
+    const on = !!(until && L.lifetime && Date.now() < end);
+    const reg = { inr: p.lifetime_regular != null ? p.lifetime_regular : p.lifetime, usd: p.usd_lifetime_regular != null ? p.usd_lifetime_regular : p.usd_lifetime };
+    return on ? { inr: L.lifetime, usd: L.usd_lifetime, launch: true, until: until, regular: reg } : { inr: reg.inr, usd: reg.usd, launch: false, regular: reg };
+  }
   const date = (ts) => ts ? new Date(ts * 1000).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '';
 
   // Tiny markdown for the legal pages (escape first; headings, bold, links, lists, tables, paragraphs).
@@ -128,5 +138,5 @@
     return user;
   }
 
-  window.CX = { $, esc, api, apiUrl, me, biz, toast, copy, os, inr, usd, date, md, chrome };
+  window.CX = { $, esc, api, apiUrl, me, biz, toast, copy, os, inr, usd, lifetime, date, md, chrome };
 })();

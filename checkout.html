@@ -142,12 +142,12 @@
     if (!p) { $('sumLines').innerHTML = '<p class="err">Unknown plan — <a href="/pricing">choose one</a>.</p>'; return false; }
     const kind = o ? o.kind : want.kind, months = o ? o.months : want.months;
     let amount = o ? o.amount : null;
-    if (!o) {
-      if (kind === 'lifetime') amount = p.lifetime;
-      else { const opt = cfg.period_options.find((x) => x.months === months) || cfg.period_options[0]; amount = Math.round(p.monthly * opt.months * (100 - opt.discount_pct) / 100); }
-    }
-    const what = kind === 'lifetime' ? 'Lifetime licence' : `${months} month${months > 1 ? 's' : ''}`;
-    const listUsd = kind === 'lifetime' ? p.usd_lifetime : p.usd_monthly;
+    // 7 Dec 2026: each period has its own price; lifetime may be at the launch price (CX.lifetime)
+    const per = (p.periods || []).find((x) => x.months === months) || { months: 1, inr: p.monthly, usd: p.usd_monthly };
+    const life = CX.lifetime(p);
+    if (!o) amount = kind === 'lifetime' ? life.inr : per.inr;
+    const what = kind === 'lifetime' ? 'Lifetime licence' + (!o && life.launch ? ' (launch price)' : '') : `${months} month${months > 1 ? 's' : ''}`;
+    const listUsd = o && o.usd_list ? o.usd_list : (kind === 'lifetime' ? life.usd : per.usd);
     // what the code takes off: from the order once it exists, otherwise from the preview
     let off = null;
     if (o && o.discount_code) off = { code: o.discount_code, inr: o.discount_amount, list: o.list_amount,

@@ -4,8 +4,8 @@
 <meta name="cx-api" content="https://api.clavexis.com">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ClavexisAI Pricing — monthly or lifetime</title>
-<meta name="description" content="ClavexisAI: ₹2,099 a month (about $25) or ₹8,499 once for a lifetime licence (about $99). Every workspace, no message limits — local models or your own API keys. Pay by UPI or bank transfer.">
+<title>ClavexisAI Pricing — monthly, 6 or 12 months, or lifetime</title>
+<meta name="description" content="ClavexisAI: $4.99 a month, $19 for 6 months, $35 for 12 months, or $149 once for a lifetime licence. Every workspace, no message limits — local models or your own API keys.">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -20,9 +20,9 @@
       API keys &mdash; so there are no usage fees on top. <span id="payLede">Prices in rupees, including taxes; pay by UPI or bank transfer.</span></p>
   </div>
 
-  <div class="tiers two" id="tiers"><p class="muted">Loading…</p></div>
+  <div class="tiers" id="tiers"><p class="muted">Loading…</p></div>
   <div class="panel mt" id="included"></div>
-  <p class="price-note" id="note">Monthly is paid up front with no automatic renewal. Lifetime is one payment for version 1 and all its updates.
+  <p class="price-note" id="note">Monthly, 6 and 12 months are paid up front with no automatic renewal. Lifetime is one payment for version 1 and all its updates.
     <span id="noteCur">Dollar amounts are a guide; you pay the rupee price.</span></p>
 
   <section class="mt2">
@@ -35,7 +35,7 @@
         usually within a few business hours.</p></div>
       <div class="card"><h3>How do I use my licence?</h3><p>Open ClavexisAI and paste the key when it asks (or Settings &rarr; Account &rarr; Licence) and press Activate.
         A licence covers up to 3 of your own computers; you can move a key to a new computer from your account page.</p></div>
-      <div class="card"><h3>Does monthly renew automatically?</h3><p>No. You pay for one month up front. Buying another month
+      <div class="card"><h3>Do the plans renew automatically?</h3><p>No. You pay for 1, 6 or 12 months up front. Buying more time
         extends your existing key &mdash; nothing to reinstall.</p></div>
       <div class="card"><h3>What does lifetime include?</h3><p>One payment, no end date: everything in ClavexisAI version 1 and all its
         updates, on up to 3 of your computers.</p></div>
@@ -58,7 +58,7 @@
   const p = cfg.plans[0];
   const want = new URLSearchParams(location.search).get('kind');
   const cardOnly = cfg.card_only;
-  const usd = (n) => n && !cardOnly ? ` <span class="dim small" style="font-weight:500">&asymp; $${n}</span>` : '';
+  const usd = (n) => n && !cardOnly ? `<span class="dim small" style="display:block;font-weight:500;font-size:.8rem;margin-top:.4rem">&asymp; ${CX.usd(n)}</span>` : '';
   const price = (inrN, usdN) => cardOnly ? CX.usd(usdN) : CX.inr(inrN);
   if (cfg.pay_card) document.getElementById('faqIntl').textContent = ' Anywhere in the world you can pay by card or PayPal.';
   if (cardOnly) {
@@ -68,17 +68,34 @@
       + 'reseller, who handles the payment and emails your receipt. Your licence key appears in your account and inbox as soon as the '
       + 'payment goes through.';
   }
-  const card = (kind, title, inrN, tag, sub, usdN, hot) => `
-    <div class="tier${hot ? ' hot' : ''}" id="buy-${kind}">
-      <div class="tier-top"><h3>${title}</h3>${hot ? '<span class="badge">Best value</span>' : ''}</div>
-      <div class="price">${price(inrN, usdN)} <s>${tag}</s>${usd(usdN)}</div>
-      <p class="who">${sub}</p>
-      <a class="btn ${hot ? 'btn-primary' : 'btn-ghost'} btn-sm" href="/checkout?plan=${p.id}&kind=${kind}&months=1">Buy ${title.toLowerCase()}</a>
+  // 7 Dec 2026: 1, 6 or 12 months, or lifetime (at the launch price during launch week)
+  const life = CX.lifetime(p);
+  const fmtMonth = (inrN, usdN, m) => cardOnly ? CX.usd(Math.round(usdN / m * 100) / 100) : CX.inr(Math.round(inrN / m));
+  const card = (o) => `
+    <div class="tier${o.hot ? ' hot' : ''}" id="buy-${o.id}">
+      <div class="tier-top"><h3>${o.title}</h3>${o.badge ? `<span class="badge">${o.badge}</span>` : ''}</div>
+      <div class="price">${o.was ? `<del style="font-size:.55em;font-weight:500;color:var(--fg-dim)">${o.was}</del> ` : ''}${price(o.inr, o.usd)} <s>${o.tag}</s>${usd(o.usd)}</div>
+      <p class="who">${o.sub}</p>
+      <a class="btn ${o.hot ? 'btn-primary' : 'btn-ghost'} btn-sm" href="/checkout?plan=${p.id}&kind=${o.kind}&months=${o.months}">${o.cta}</a>
     </div>`;
-  document.getElementById('tiers').innerHTML =
-    card('subscription', 'Monthly', p.monthly, '/mo', 'Pay a month at a time. No automatic renewal.', p.usd_monthly, false) +
-    card('lifetime', 'Lifetime', p.lifetime, 'once', 'Pay once, keep it — version 1 and every update to it.', p.usd_lifetime, true);
-  document.getElementById('included').innerHTML = `<h2 style="margin-top:0;font-size:1.25rem">Both include</h2>
+  const periods = (p.periods && p.periods.length) ? p.periods : [{ months: 1, label: '1 month', inr: p.monthly, usd: p.usd_monthly, save_pct: 0 }];
+  document.getElementById('tiers').innerHTML = periods.map((x) => card({
+      id: x.months === 1 ? 'subscription' : 'months-' + x.months, kind: 'subscription', months: x.months, inr: x.inr, usd: x.usd,
+      title: x.months === 1 ? 'Monthly' : x.label.replace(/^./, (c) => c.toUpperCase()),
+      tag: x.months === 1 ? '/mo' : '/' + x.months + ' mo',
+      badge: x.months === 12 ? 'Popular' : '',
+      sub: x.months === 1 ? 'Pay a month at a time. No automatic renewal.'
+        : `${fmtMonth(x.inr, x.usd, x.months)} a month${(cardOnly ? x.save_pct_usd : x.save_pct) ? ` · save ${cardOnly ? x.save_pct_usd : x.save_pct}%` : ''}. Paid up front, no automatic renewal.`,
+      cta: x.months === 1 ? 'Buy a month' : 'Buy ' + x.label,
+    })).join('') + card({
+      id: 'lifetime', kind: 'lifetime', months: 1, inr: life.inr, usd: life.usd, hot: true, title: 'Lifetime',
+      tag: 'once', badge: life.launch ? 'Launch price' : 'Best value',
+      was: life.launch ? price(life.regular.inr, life.regular.usd) : '',
+      sub: life.launch ? `Launch price until ${CX.esc(new Date(life.until + 'T12:00:00+05:30').toLocaleDateString(undefined, { day: 'numeric', month: 'long' }))}, then ${price(life.regular.inr, life.regular.usd)}. Pay once, keep it.`
+        : 'Pay once, keep it — version 1 and every update to it.',
+      cta: 'Buy lifetime',
+    });
+  document.getElementById('included').innerHTML = `<h2 style="margin-top:0;font-size:1.25rem">Every plan includes</h2>
     <ul class="checks">${p.features.map((f) => `<li>${CX.esc(f)}</li>`).join('')}<li>Use it on up to ${p.devices} of your own computers</li></ul>`;
   if (want) { const el = document.getElementById(want === 'lifetime' ? 'buy-lifetime' : 'buy-subscription'); if (el) el.scrollIntoView({ block: 'center' }); }
 })();
