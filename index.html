@@ -1061,7 +1061,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
       <article class="b-card w3 spot rv wide-md">
         <div class="b-head"><span class="b-ic"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></span><span class="chip local">works offline</span></div>
         <h3>Ask about your photos</h3>
-        <p>Attach a receipt, a chart or a screenshot and ask about it. Local AI reads it in about 10 seconds.</p>
+        <p>Attach a receipt, a chart or a screenshot and ask about it. Local AI reads it on your computer, in about a minute on an ordinary laptop.</p>
         <div class="b-vis scan" data-anim aria-hidden="true">
           <div class="receipt"><i></i><i></i><i></i><i></i><i class="tot"></i><span class="scanline"></span></div>
           <div class="extract"><span style="--i:0">Notebooks ×4 · $12.00</span><span style="--i:1">Gel pens · $6.50</span><span style="--i:2">Geometry set · $9.00</span><span style="--i:3"><b>Total $29.70</b></span></div>
@@ -1283,7 +1283,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
       <article class="fcard spot rv" data-cat="chat" style="--d:2"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><h3>Study mode</h3><p>A tutor that teaches step by step and checks you understood, instead of handing over answers.</p></article>
       <article class="fcard spot rv" data-cat="chat"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></span><h3>Canvas and Compare</h3><p>Edit an answer or code beside the chat, ask a second model the same question, or turn on Think harder.</p></article>
       <article class="fcard spot rv" data-cat="chat" style="--d:1"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg></span><h3>Slides and spreadsheets</h3><p>Ask for a designed PowerPoint deck or an Excel file and download it from the chat.</p></article>
-      <article class="fcard spot rv" data-cat="media" style="--d:2"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></span><h3>Ask about your photos</h3><p>Local AI reads a photo in about 10 seconds. Press Look closer for fine detail (1-2 minutes on a laptop).</p></article>
+      <article class="fcard spot rv" data-cat="media" style="--d:2"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></span><h3>Ask about your photos</h3><p>Local AI reads a photo on your computer, in about a minute on an ordinary laptop. Cloud models are faster if you add a key.</p></article>
       <article class="fcard spot rv" data-cat="media"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-wand"/></svg></span><h3>Edit and make pictures</h3><p>Remove or replace backgrounds, upscale, erase or recolour things, turn a photo into a sketch, cartoon, watercolor or oil painting, reimagine it with AI, or draw from a prompt. All on your computer.</p></article>
       <article class="fcard spot rv" data-cat="media" style="--d:1"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></span><h3>Dictation anywhere <span class="chip">Windows</span></h3><p><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>D</kbd> in any app. Transcribed on your computer, with filler words taken out.</p></article>
       <article class="fcard spot rv" data-cat="media" style="--d:2"><span class="f-ic"><svg class="ic" aria-hidden="true"><use href="#i-head"/></svg></span><h3>Voice calls and Listen</h3><p>Hands-free calls you can interrupt, and two-voice audio overviews of any answer, in natural voices that run on your computer.</p></article>
@@ -1582,7 +1582,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
         <h3>Adding a cloud key</h3>
         <p>Open <strong>Settings → AI &amp; Model → Cloud AI keys</strong>, pick the provider, paste the key and press <strong>Test</strong>. It works straight away, with no restart. Supported: OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek, Mistral, Groq and xAI.</p>
         <h3>Photo readers</h3>
-        <p>With local AI, a small photo reader (SmolVLM2, about 10 seconds a photo) describes the picture for the chat model. Press <strong>🔍 Look closer</strong> for the bigger reader (Gemma 3 4B, 1.5-2 minutes) when detail matters. With a cloud model, the photo goes to the model directly.</p>
+        <p>With local AI, the standard chat model (Qwen 3.5 4B) looks at the photo itself, in about a minute on an ordinary laptop. If your chat model can't see pictures, a small photo reader describes the photo for it, and <strong>🔍 Look closer</strong> asks a bigger one. With a cloud model, the photo goes to the model directly.</p>
         <h3>Think harder</h3>
         <p>Turn on <strong>🧠 Think harder</strong> in the composer for hard questions. Answers are slower and more careful.</p>
       </article>
@@ -2478,7 +2478,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
     ]],
     ["Computers and features",[
       ["What computer do I need?","Windows 10/11 (64-bit), macOS 12+, or a recent 64-bit Linux. 8 GB of memory works; 16 GB is comfortable. No graphics card needed. About 2 GB of disk plus 2-10 GB for local models."],
-      ["How long does local AI take?","On an ordinary laptop: a few seconds for a short answer, a minute or two for a long report. A photo takes about 10 seconds, or 1.5-2 minutes with Look closer."],
+      ["How long does local AI take?","On an ordinary laptop: a few seconds for a short answer, a minute or two for a long report. A photo takes about a minute."],
       ["Is there a phone app?","Not yet. iPhone and Android apps are coming."],
       ["Can it type for me in other apps?","Yes. On Windows, <kbd>Ctrl</kbd><span class='plus'>+</span><kbd>Alt</kbd><span class='plus'>+</span><kbd>D</kbd> dictates into any text box and <kbd>Ctrl</kbd><span class='plus'>+</span><kbd>Alt</kbd><span class='plus'>+</span><kbd>Space</kbd> opens quick assist."],
       ["Do the keyboard shortcuts work on a Mac?","Yes. Press ⌘ (or Control) where Windows uses Ctrl, and ⌥ Option where it uses Alt. In the app, ⌥ Option + S lists them all with Mac keys. Only the two Windows-wide keys, dictation and quick assist, are Windows only. The <a href='#shortcuts'>shortcuts page</a> shows the Mac keys."],
