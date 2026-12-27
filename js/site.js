@@ -111,7 +111,7 @@
   function footer(b) {
     b = b || {};
     const name = b.legal_name || 'Clavexis', mail = b.support_email || 'contact@clavexis.com';
-    const regs = [b.address, b.gstin && 'GSTIN ' + b.gstin, b.cin && 'CIN ' + b.cin, b.llpin && 'LLPIN ' + b.llpin].filter(Boolean);
+    const regs = [b.address && 'India', b.gstin && 'GSTIN ' + b.gstin, b.cin && 'CIN ' + b.cin, b.llpin && 'LLPIN ' + b.llpin].filter(Boolean);
     const f = document.createElement('footer');
     f.innerHTML = `<div class="wrap"><div class="foot">
       <div class="foot-brand"><a class="brand" href="/">ClavexisAI</a>

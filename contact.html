@@ -46,11 +46,12 @@
       <p>${b.grievance_officer ? `<b>${e(b.grievance_officer)}</b><br>` : ''}${mail(b.grievance_email, 'Grievance')}</p>
       <p class="dim small mt">For complaints about a purchase, our service or your personal data. We acknowledge every complaint
         within 48 hours and resolve it within one month.</p></div>`;
-  const rows = [['Business name', b.legal_name], ['Business type', b.entity], ['Proprietor', b.proprietor], ['Address', b.address], ['State', b.state],
+  const rows = [['Business name', b.legal_name], ['Business type', b.entity], ['Proprietor', b.proprietor], ['Country', b.address ? 'India' : ''],
     ['GSTIN', b.gstin], ['CIN', b.cin], ['LLPIN', b.llpin], ['Udyam registration', b.udyam]].filter((r) => r[1]);
   document.getElementById('biz').innerHTML = `<h2 style="margin-top:0">Business details</h2>
     <p class="muted small">ClavexisAI is sold by:</p>
     <dl class="kv mt">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${e(v)}</dd>`).join('')}</dl>
+    ${b.address ? `<details class="mt"><summary style="cursor:pointer;color:var(--brand)">Show business address</summary><p class="mt">${e(b.address)}</p></details>` : ''}
     <p class="dim small mt">See also the <a href="/terms" style="color:var(--brand)">terms of sale</a>,
       <a href="/refunds" style="color:var(--brand)">refund policy</a> and <a href="/privacy" style="color:var(--brand)">privacy policy</a>.</p>`;
 })();

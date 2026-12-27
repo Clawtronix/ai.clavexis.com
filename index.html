@@ -898,8 +898,87 @@ footer{margin-top:2rem;padding-block:3rem;border-top:1px solid var(--line)}
   .btn,.dtab,.tour-tab,.tour-pt,.tdot,.fchip,.copy,.icon-btn,.chip,.seg button{border:1px solid ButtonText}
   [aria-selected="true"],[aria-pressed="true"],[aria-checked="true"]{outline:2px solid Highlight}
 }
+/* ── one day, one app: the text scrolls, the real screenshot beside it changes ── */
+.day{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(1.5rem,4vw,3.5rem)}
+.day-steps{display:grid}
+.day-step{display:grid;gap:.7rem;align-content:center;min-height:min(62vh,560px);padding-left:1.4rem;border-left:2px solid var(--line);transition:border-color .4s}
+.day-step time{font:500 .86rem var(--mono);color:var(--brand)}
+.day-step h3{font-size:clamp(1.35rem,2.2vw,1.75rem)}
+.day-step p{color:var(--muted)}
+.day-step > img{display:none}
+.day-stick{position:sticky;top:calc(50vh - 230px);align-self:start}
+.day-frame{border-radius:16px;border:1px solid var(--line-2);background:var(--surface);overflow:hidden;box-shadow:var(--shadow)}
+.day-stage{position:relative;aspect-ratio:16/10;background:var(--bg-2)}
+.day-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;clip-path:inset(100% 0 0 0);transition:clip-path .75s var(--ease)}
+.day-stage img.past,.day-stage img.on{clip-path:inset(0)}
+.day-dots{display:flex;gap:.4rem;margin-top:1rem}
+.day-dots i{flex:1;height:3px;border-radius:3px;background:var(--line-2);overflow:hidden}
+.day-dots i::after{content:"";display:block;height:100%;background:var(--brand);transform:scaleX(0);transform-origin:0 0;transition:transform .6s var(--ease)}
+.day-dots i.on::after{transform:none}
+@media (min-width:861px){.js .day-step > *{opacity:.38;transition:opacity .4s}.js .day-step.on > *{opacity:1}.day-step.on{border-color:var(--brand)}}
+@media (max-width:860px){
+  .day{grid-template-columns:minmax(0,1fr)}.day-stick{display:none}
+  .day-steps{gap:2.4rem}.day-step{min-height:0;padding-left:0;border-left:0}
+  .day-step > img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line-2)}
+}
+
+/* ── heading with something beside it ── */
+.head-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:end;margin-bottom:clamp(2rem,4vw,3rem)}
+.head-row .sec-head{margin-bottom:0}
+@media (max-width:900px){.head-row{grid-template-columns:minmax(0,1fr)}.head-row > :nth-child(2){display:none}}
+.kb{display:grid;gap:6px;padding:14px;border-radius:16px;border:1px solid var(--line-2);background:var(--surface-2)}
+.kb div{display:flex;gap:6px}
+.kb b{display:grid;place-items:center;height:32px;width:32px;border-radius:7px;border:1px solid var(--line-2);border-bottom-width:3px;background:var(--surface);color:var(--dim);font:500 .68rem var(--mono)}
+.kb .kw{width:48px}.kb .sp{width:184px}
+.play.kb .c1{animation:kb1 9s infinite}.play.kb .c2{animation:kb2 9s infinite}.play.kb .c3{animation:kb3 9s infinite}
+.play.kb .c12{animation:kb12 9s infinite}.play.kb .c123{animation:kb123 9s infinite}
+@keyframes kb1{0%,5%,24%,100%{background:var(--surface);color:var(--dim);transform:none}8%,20%{background:var(--brand-2);color:#fff;transform:translateY(2px)}}
+@keyframes kb2{0%,37%,56%,100%{background:var(--surface);color:var(--dim);transform:none}40%,52%{background:var(--brand-2);color:#fff;transform:translateY(2px)}}
+@keyframes kb3{0%,70%,89%,100%{background:var(--surface);color:var(--dim);transform:none}73%,85%{background:var(--brand-2);color:#fff;transform:translateY(2px)}}
+@keyframes kb12{0%,3%,24%,36%,56%,100%{background:var(--surface);color:var(--dim);transform:none}6%,20%,39%,52%{background:var(--brand-2);color:#fff;transform:translateY(2px)}}
+@keyframes kb123{0%,2%,24%,35%,56%,68%,89%,100%{background:var(--surface);color:var(--dim);transform:none}5%,20%,38%,52%,71%,85%{background:var(--brand-2);color:#fff;transform:translateY(2px)}}
+
+/* ── small drawings on the "Just added" cards ── */
+.nv{display:block;width:100%;height:84px;margin-bottom:.4rem;border-radius:10px;background:var(--bg-2);color:var(--brand)}
+.nv *{vector-effect:non-scaling-stroke}
+.nv .l{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nv .q{fill:none;stroke:var(--line-2);stroke-width:2;stroke-linecap:round}
+.nv .f{fill:currentColor}.nv .g{fill:var(--line-2)}.nv .ok{fill:var(--ok)}.nv .oks{stroke:var(--ok)}
+.play.nv .draw{stroke-dasharray:100;animation:nvdraw 5s var(--ease) infinite}
+.play.nv .up{transform-box:fill-box;transform-origin:50% 100%;animation:nvup 5s var(--ease) infinite;animation-delay:calc(var(--n,0) * .09s)}
+.play.nv .in{animation:nvin 5s var(--ease) infinite;animation-delay:calc(var(--n,0) * .28s)}
+.play.nv .drop{animation:nvdrop 5s var(--ease) infinite}
+.play.nv .load{transform-box:fill-box;transform-origin:0 50%;animation:nvload 5s var(--ease) infinite}
+@keyframes nvdraw{0%{stroke-dashoffset:100}35%,100%{stroke-dashoffset:0}}
+@keyframes nvup{0%{transform:scaleY(.12)}22%,100%{transform:none}}
+@keyframes nvin{0%{opacity:0;transform:translateX(-10px)}12%,100%{opacity:1;transform:none}}
+@keyframes nvdrop{0%{opacity:0;transform:translateY(-22px)}16%{opacity:1;transform:translateY(2px)}22%,100%{opacity:1;transform:none}}
+@keyframes nvload{0%{transform:scaleX(0)}45%,100%{transform:none}}
+
+/* ── a voice call you can cut short ── */
+.call{display:grid;gap:.55rem;width:100%}
+.call p{width:fit-content;max-width:86%;padding:.55rem .85rem;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);font-size:.92rem}
+.call .me{justify-self:end;border-color:transparent;background:var(--brand-2);color:#fff}
+.call .cut{color:var(--dim)}
+.play .call p{animation:callin 9s var(--ease) infinite both}
+.play .call p:nth-child(2){animation-name:callin2}.play .call p:nth-child(3){animation-name:callin3}
+@keyframes callin{0%{opacity:0;translate:0 8px}5%,96%{opacity:1;translate:0 0}100%{opacity:0}}
+@keyframes callin2{0%,20%{opacity:0;translate:0 8px}25%,96%{opacity:1;translate:0 0}100%{opacity:0}}
+@keyframes callin3{0%,38%{opacity:0;translate:0 8px}43%,96%{opacity:1;translate:0 0}100%{opacity:0}}
+@media (max-width:420px){.voice .orb{display:none}}
+
+/* ── comparison rows arrive one after another; the last box shows the app ── */
+.js .table-wrap.rv .t tr{opacity:0;translate:-14px 0;transition:opacity .5s var(--ease),translate .5s var(--ease);transition-delay:calc(var(--r,0) * 90ms)}
+.js .table-wrap.rv.in .t tr{opacity:1;translate:none}
+.cta-shot{display:none}
+@media (min-width:980px){
+  .cta-in{padding-right:47%}
+  .cta-shot{display:block;position:absolute;z-index:1;right:-9%;top:50%;width:51%;height:auto;border-radius:14px;border:1px solid var(--line-2);box-shadow:var(--shadow);transform:translateY(-50%);transition:transform 1.1s var(--ease)}
+  .js .cta.rv:not(.in) .cta-shot{transform:translate(90px,-50%)}
+}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
+  .js .table-wrap.rv .t tr{opacity:1;translate:none}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important}
   .js .rv{opacity:1;translate:none}
 }
@@ -1028,7 +1107,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
           <div class="appwin-body" id="demoBody" role="tabpanel">
             <div class="msg-user"><div class="attach"><b>JPG</b>receipt.jpg · 1.2 MB</div>What did I spend here, and on what?</div>
             <div class="msg-ai"><p>You spent <strong>$29.70</strong> at a stationery shop on 24 Oct:</p><table><tr><td>Notebooks ×4</td><td>$12.00</td></tr><tr><td>Gel pens, pack of 10</td><td>$6.50</td></tr><tr><td>Geometry set</td><td>$9.00</td></tr><tr><td>Sales tax 8%</td><td>$2.20</td></tr></table></div>
-            <div class="provenance"><span class="chip local">● on this computer</span><span class="chip">Qwen 3.5 4B</span><span>photo read by SmolVLM2 · 9.6 s</span></div>
+            <div class="provenance"><span class="chip local">● on this computer</span><span class="chip">Qwen 3.5 4B</span><span>photo read on this computer</span></div>
           </div>
           <div class="composer"><span class="typed" id="demoTyped"></span><span class="ph">Ask anything…</span><span class="k"><kbd>Ctrl</kbd><kbd>M</kbd></span></div>
         </div>
@@ -1127,21 +1206,38 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
         <div class="b-head"><span class="b-ic"><svg class="ic" aria-hidden="true"><use href="#i-head"/></svg></span></div>
         <h3>Talk to it, hands-free</h3>
         <p>Voice calls you can interrupt while it speaks. Speech-to-text runs on your computer, so it works offline.</p>
-        <div class="b-vis voice" data-anim aria-hidden="true"><div class="orb"><i></i><i></i><i></i><span></span></div><div class="voice-q"><span class="you">You, mid-answer</span>"Wait, make it shorter."</div></div>
+        <div class="b-vis voice" data-anim aria-hidden="true"><div class="orb"><i></i><i></i><i></i><span></span></div><div class="call"><p class="cut">You have three things today. The first one is the…</p><p class="me">Wait, make it shorter.</p><p>Meeting at three, two tasks after.</p></div></div>
       </article>
     </div>
     <p class="center" style="margin-top:1.6rem"><a class="link-arrow" href="#features">See every feature <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
   </div>
 
+  <div class="wrap section" id="oneday">
+    <div class="sec-head rv"><span class="eyebrow">One day, one app</span><h2>What a day with it looks like.</h2><p class="lede">These are real screens from the app.</p></div>
+    <div class="day" id="day">
+      <div class="day-steps">
+        <article class="day-step on"><time>Morning</time><h3>Ask the first question</h3><p>Plan a trip, word a message, get something explained. The travel plan on this screen was written on the laptop itself, with no cloud and no cost.</p><img src="img/tour-chat-sm.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="ClavexisAI chat with a trip plan written by local AI"><a class="link-arrow" href="#tour-chat">See this screen <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+        <article class="day-step"><time>Late morning</time><h3>Look something up properly</h3><p>Ask a question. It searches the web, reads the top results and writes a report that cites every page it used.</p><img src="img/tour-research-sm.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="ClavexisAI research workspace"><a class="link-arrow" href="#tour-research">See this screen <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+        <article class="day-step"><time>Afternoon</time><h3>Hand over a coding job</h3><p>It reads the files, makes the edits and runs the tests. Every change is shown line by line, and you can undo the whole job.</p><img src="img/tour-codeagent-sm.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="ClavexisAI code agent showing the lines it changed"><a class="link-arrow" href="#tour-codeagent">See this screen <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+        <article class="day-step"><time>Later</time><h3>Clear the inbox</h3><p>Connect your own mailbox once. Mail syncs to your computer, and the AI sorts it, drafts replies and reminds you to follow up.</p><img src="img/tour-email-sm.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="ClavexisAI email workspace"><a class="link-arrow" href="#tour-email">See this screen <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+        <article class="day-step"><time>Evening</time><h3>See how the day went</h3><p>Tasks, calendar, important email and the weather on one page, with a short summary written by local AI.</p><img src="img/tour-briefing-sm.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="ClavexisAI evening briefing"><a class="link-arrow" href="#tour-briefing">See this screen <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+      </div>
+      <div class="day-stick" aria-hidden="true">
+        <div class="day-frame"><div class="browser-bar"><i></i><i></i><i></i><span class="url mono">ClavexisAI</span></div><div class="day-stage"><img data-src="img/tour-chat-sm.webp" width="1600" height="1000" alt="" class=on><img data-src="img/tour-research-sm.webp" width="1600" height="1000" alt=""><img data-src="img/tour-codeagent-sm.webp" width="1600" height="1000" alt=""><img data-src="img/tour-email-sm.webp" width="1600" height="1000" alt=""><img data-src="img/tour-briefing-sm.webp" width="1600" height="1000" alt=""></div></div>
+        <div class="day-dots"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+
   <div class="wrap section" id="workspaces">
-    <div class="sec-head center rv"><span class="eyebrow">Real screens from the app</span><h2>Look around <span class="grad-text">before you download.</span></h2><p class="lede">Fifteen real screenshots, taken on an ordinary laptop running the free local AI. Open one to zoom in and see what every part does.</p></div>
+    <div class="sec-head center rv"><span class="eyebrow">Real screens from the app</span><h2>Look around <span class="grad-text">before you download.</span></h2><p class="lede">Sixteen real screenshots, taken on an ordinary laptop running the free local AI. Open one to zoom in and see what every part does.</p></div>
     <div class="shots">
-      <a class="shot rv" href="#tour-chat"><span class="shot-pic"><img src="img/tour-chat-sm.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="ClavexisAI chat: a 3-day Lisbon trip plan written by local AI"><span class="shot-n">6 points</span></span><b>Chat</b><span>A real answer from local AI</span></a>
+      <a class="shot rv" href="#tour-tasks"><span class="shot-pic"><img src="img/tour-tasks-sm.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="ClavexisAI tasks: a list that understands plain language"><span class="shot-n">5 points</span></span><b>Tasks</b><span>Type it and it's planned</span></a>
       <a class="shot rv" style="--d:1" href="#tour-image"><span class="shot-pic"><img src="img/tour-image-sm.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="ClavexisAI image studio with a lighthouse picture made on the laptop"><span class="shot-n">6 points</span></span><b>Image studio</b><span>Made on this laptop in seconds</span></a>
       <a class="shot rv" style="--d:2" href="#tour-code"><span class="shot-pic"><img src="img/tour-code-sm.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="ClavexisAI code workspace with AI actions, explorer and terminal"><span class="shot-n">5 points</span></span><b>Code</b><span>An editor with AI built in</span></a>
-      <a class="shot rv" href="#tour-research"><span class="shot-pic"><img src="img/tour-research-sm.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="ClavexisAI research workspace with research modes and templates"><span class="shot-n">5 points</span></span><b>Research</b><span>Reports that cite their sources</span></a>
+      <a class="shot rv" href="#tour-sites"><span class="shot-pic"><img src="img/tour-sites-sm.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="ClavexisAI website builder"><span class="shot-n">5 points</span></span><b>Website builder</b><span>A website from one sentence</span></a>
       <a class="shot rv" style="--d:1" href="#tour-agenthub"><span class="shot-pic"><img src="img/tour-agenthub-sm.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="ClavexisAI agent hub with 34 specialist agents"><span class="shot-n">5 points</span></span><b>Agent hub</b><span>34 specialists, one click each</span></a>
-      <a class="shot rv" style="--d:2" href="#tour-briefing"><span class="shot-pic"><img src="img/tour-briefing-sm.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="ClavexisAI daily briefing with weather, tasks and an AI summary"><span class="shot-n">5 points</span></span><b>Briefing</b><span>Your day, summed up</span></a>
+      <a class="shot rv" style="--d:2" href="#tour-automation"><span class="shot-pic"><img src="img/tour-automation-sm.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="ClavexisAI automation workspace"><span class="shot-n">5 points</span></span><b>Automation</b><span>Workflows from one sentence</span></a>
     </div>
     <p class="center" style="margin-top:1.8rem"><a class="btn btn-primary btn-lg shine" href="#tour"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Take the full tour: 16 screens</a></p>
   </div>
@@ -1230,7 +1326,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
   </div>
 
   <div class="wrap section" id="keys">
-    <div class="sec-head rv"><span class="eyebrow">Works everywhere on your PC</span><h2>Three keys <span class="grad-text">worth learning.</span></h2></div>
+    <div class="head-row"><div class="sec-head rv"><span class="eyebrow">Works everywhere on your PC</span><h2>Three keys <span class="grad-text">worth learning.</span></h2></div><div class="kb" data-anim aria-hidden="true"><div><b>Q</b><b>W</b><b>E</b><b>R</b><b>T</b><b>Y</b><b>U</b><b>I</b><b>O</b><b>P</b></div><div><b>A</b><b>S</b><b class=c1>D</b><b>F</b><b>G</b><b>H</b><b>J</b><b class=c3>K</b><b>L</b></div><div><b>Z</b><b>X</b><b>C</b><b>V</b><b>B</b><b>N</b><b>M</b></div><div><b class="kw c123">Ctrl</b><b class="kw c12">Alt</b><b class="sp c2">Space</b></div></div></div>
     <div class="keys3">
       <div class="kcard spot rv"><div class="keycombo"><kbd style="--k:0">Ctrl</kbd><span class="plus">+</span><kbd style="--k:1">Alt</kbd><span class="plus">+</span><kbd style="--k:2">D</kbd></div><h3>Dictate into any app <span class="chip">Windows</span></h3><p>Press it, talk, press it again. Your words are typed where the cursor is, with the "umm"s taken out.</p></div>
       <div class="kcard spot rv" style="--d:1"><div class="keycombo"><kbd style="--k:0">Ctrl</kbd><span class="plus">+</span><kbd style="--k:1">Alt</kbd><span class="plus">+</span><kbd style="--k:2">Space</kbd></div><h3>Quick assist <span class="chip">Windows</span></h3><p>Select text in any program and press it to fix, rewrite, explain or translate it without opening the app.</p></div>
@@ -1242,26 +1338,26 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
   <div class="wrap section" id="whatsnew">
     <div class="sec-head rv"><span class="eyebrow">New in this version</span><h2>Just added.</h2></div>
     <div class="news">
-      <article class="news-card rv"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg><h3>Code agent</h3><p>Give it a job in your project: it reads the files, edits them and runs the tests. You choose when it asks first.</p></article>
-      <article class="news-card rv" style="--d:1"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><h3>News you follow</h3><p>Pick your topics. It checks news sites, Mastodon and Hacker News and shows what's new about them.</p></article>
-      <article class="news-card rv" style="--d:2"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><h3>Weather, built in</h3><p>Hourly and 7-day forecasts from MET Norway for any town. No account, no key.</p></article>
-      <article class="news-card rv" style="--d:3"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><h3>Your markets</h3><p>Stocks and crypto beside the chat, with your own free Finnhub, Alpha Vantage or CoinGecko key.</p></article>
-      <article class="news-card rv"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><h3>Widgets</h3><p>Notes and a calendar you can mark, right on your Briefing page.</p></article>
-      <article class="news-card rv" style="--d:1"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><h3>Places near you</h3><p>"Gym nearby" or "cafes in Pune" finds real places on OpenStreetMap, with a map.</p></article>
-      <article class="news-card rv" style="--d:2"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg><h3>Updates itself</h3><p>New versions arrive as small signed updates, a few MB each. No reinstalling.</p></article>
-      <article class="news-card rv" style="--d:3"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg><h3>Knows your PC</h3><p>Ask "why is my laptop slow?" and it looks at your computer to answer. Choose how much it sees.</p></article>
+      <article class="news-card rv"><svg class="nv" viewBox="0 0 200 84" data-anim aria-hidden="true"><rect class="g in" x="18" y="16" width="70" height="7" rx="3"/><rect class="g in" style="--n:1" x="30" y="31" width="96" height="7" rx="3"/><rect class="f in" style="--n:2" x="30" y="46" width="120" height="7" rx="3"/><rect class="ok in" style="--n:3" x="18" y="61" width="58" height="7" rx="3"/></svg><h3>Code agent</h3><p>Give it a job in your project: it reads the files, edits them and runs the tests. You choose when it asks first.</p></article>
+      <article class="news-card rv" style="--d:1"><svg class="nv" viewBox="0 0 200 84" data-anim aria-hidden="true"><g class="in" style="--n:0"><circle class="f" cx="24" cy="20" r="4"/><rect class="g" x="38" y="16" width="130" height="8" rx="4"/></g><g class="in" style="--n:1"><circle class="f" cx="24" cy="42" r="4"/><rect class="g" x="38" y="38" width="96" height="8" rx="4"/></g><g class="in" style="--n:2"><circle class="f" cx="24" cy="64" r="4"/><rect class="g" x="38" y="60" width="118" height="8" rx="4"/></g></svg><h3>News you follow</h3><p>Pick your topics. It checks news sites, Mastodon and Hacker News and shows what's new about them.</p></article>
+      <article class="news-card rv" style="--d:2"><svg class="nv" viewBox="0 0 200 84" data-anim aria-hidden="true"><rect class="g up" style="--n:0" x="22" y="48" width="13" height="24" rx="4"/><rect class="g up" style="--n:1" x="45" y="40" width="13" height="32" rx="4"/><rect class="g up" style="--n:2" x="68" y="31" width="13" height="41" rx="4"/><rect class="f up" style="--n:3" x="91" y="18" width="13" height="54" rx="4"/><rect class="g up" style="--n:4" x="114" y="26" width="13" height="46" rx="4"/><rect class="g up" style="--n:5" x="137" y="37" width="13" height="35" rx="4"/><rect class="g up" style="--n:6" x="160" y="44" width="13" height="28" rx="4"/></svg><h3>Weather, built in</h3><p>Hourly and 7-day forecasts from MET Norway for any town. No account, no key.</p></article>
+      <article class="news-card rv" style="--d:3"><svg class="nv" viewBox="0 0 200 84" data-anim aria-hidden="true"><path class="q" d="M16 70H184"/><path class="l draw" pathLength="100" d="M16 60L40 48L62 54L86 34L108 42L132 24L156 30L184 14"/></svg><h3>Your markets</h3><p>Stocks and crypto beside the chat, with your own free Finnhub, Alpha Vantage or CoinGecko key.</p></article>
+      <article class="news-card rv"><svg class="nv" viewBox="0 0 200 84" data-anim aria-hidden="true"><rect class="g" x="38" y="14" width="12" height="14" rx="3"/><rect class="g" x="56" y="14" width="12" height="14" rx="3"/><rect class="g" x="74" y="14" width="12" height="14" rx="3"/><rect class="g" x="92" y="14" width="12" height="14" rx="3"/><rect class="g" x="110" y="14" width="12" height="14" rx="3"/><rect class="g" x="128" y="14" width="12" height="14" rx="3"/><rect class="g" x="146" y="14" width="12" height="14" rx="3"/><rect class="g" x="38" y="34" width="12" height="14" rx="3"/><rect class="g" x="56" y="34" width="12" height="14" rx="3"/><rect class="g" x="74" y="34" width="12" height="14" rx="3"/><rect class="f drop" x="92" y="34" width="12" height="14" rx="3"/><rect class="g" x="110" y="34" width="12" height="14" rx="3"/><rect class="g" x="128" y="34" width="12" height="14" rx="3"/><rect class="g" x="146" y="34" width="12" height="14" rx="3"/><rect class="g" x="38" y="54" width="12" height="14" rx="3"/><rect class="g" x="56" y="54" width="12" height="14" rx="3"/><rect class="g" x="74" y="54" width="12" height="14" rx="3"/><rect class="g" x="92" y="54" width="12" height="14" rx="3"/><rect class="g" x="110" y="54" width="12" height="14" rx="3"/><rect class="g" x="128" y="54" width="12" height="14" rx="3"/><rect class="g" x="146" y="54" width="12" height="14" rx="3"/></svg><h3>Widgets</h3><p>Notes and a calendar you can mark, right on your Briefing page.</p></article>
+      <article class="news-card rv" style="--d:1"><svg class="nv" viewBox="0 0 200 84" data-anim aria-hidden="true"><path class="q" d="M10 26H190M10 60H190M58 6V78M132 6V78"/><g class="drop"><path class="f" d="M95 56c-10-12-14-18-14-24a14 14 0 0 1 28 0c0 6-4 12-14 24z"/><circle cx="95" cy="32" r="5" fill="var(--bg-2)"/></g></svg><h3>Places near you</h3><p>"Gym nearby" or "cafes in Pune" finds real places on OpenStreetMap, with a map.</p></article>
+      <article class="news-card rv" style="--d:2"><svg class="nv" viewBox="0 0 200 84" data-anim aria-hidden="true"><rect class="g" x="24" y="38" width="152" height="8" rx="4"/><rect class="f load" x="24" y="38" width="152" height="8" rx="4"/></svg><h3>Updates itself</h3><p>New versions arrive as small signed updates, a few MB each. No reinstalling.</p></article>
+      <article class="news-card rv" style="--d:3"><svg class="nv" viewBox="0 0 200 84" data-anim aria-hidden="true"><path class="l draw" pathLength="100" d="M12 44H58L68 22L82 66L94 34L102 44H188"/></svg><h3>Knows your PC</h3><p>Ask "why is my laptop slow?" and it looks at your computer to answer. Choose how much it sees.</p></article>
     </div>
   </div>
 
   <div class="wrap">
     <div class="cta rv">
-      <div class="cta-in" data-live>
+      <div class="cta-in" data-live><img class="cta-shot" src="img/tour-home-sm.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="">
         <span class="eyebrow">Pay once. Own it.</span>
         <h2>Every AI tool. <span class="grad-text">One app.</span></h2>
         <p class="lede">From <span data-usd="$4.99" data-inr="₹449">$4.99</span> a month, or <span data-usd="$149" data-inr="₹12,999">$149</span> once for life. One licence covers 3 of your computers.</p>
         <div class="btn-row"><a class="btn btn-primary btn-lg shine" href="#download"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg><span data-os-label>Download ClavexisAI</span></a><a class="btn btn-ghost btn-lg" href="#pricing">See pricing</a></div>
       </div>
-      <div class="cta-in" data-ea>
+      <div class="cta-in" data-ea><img class="cta-shot" src="img/tour-home-sm.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="">
         <span class="eyebrow">Early access</span>
         <h2>Be first <span class="grad-text">to get it.</span></h2>
         <p class="lede">Add your email and we'll write once, on launch day, with the download link. Then from <span data-usd="$4.99" data-inr="₹449">$4.99</span> a month, or lifetime for <span data-usd="$99" data-inr="₹8,999">$99</span> in launch week (then <span data-usd="$149" data-inr="₹12,999">$149</span>), on up to 3 of your computers.</p>
@@ -1323,7 +1419,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
       <div class="tour-list" id="tourList" role="tablist" aria-label="Screens"></div>
       <div class="tour-main" id="tourPanel" role="tabpanel" aria-labelledby="tourName">
         <div class="tour-frame">
-          <div class="browser-bar"><i></i><i></i><i></i><span class="url mono" id="tourUrl">ClavexisAI · Home</span><span class="tour-count" id="tourCount">1 / 15</span></div>
+          <div class="browser-bar"><i></i><i></i><i></i><span class="url mono" id="tourUrl">ClavexisAI · Home</span><span class="tour-count" id="tourCount">1 / 16</span></div>
           <div class="tour-stage" id="tourStage">
             <div class="tour-zoom" id="tourZoom"><img id="tourImg" src="img/tour-home-sm.webp" srcset="img/tour-home-sm.webp 1600w, img/tour-home.webp 3200w" sizes="(max-width:1100px) 100vw, 960px" width="1600" height="1000" decoding="async" alt="ClavexisAI home screen"><div id="tourDots"></div></div>
           </div>
@@ -1337,7 +1433,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
           <span class="tour-hint"><span class="hint-mouse">← → change screens · number keys zoom in · Esc zooms out</span><span class="hint-touch">Swipe the picture to change screens</span></span>
         </div>
         <div class="tour-notes">
-          <div><span class="eyebrow" id="tourEyebrow">Screen 1 of 15</span><h2 id="tourName">Home</h2><p class="muted" id="tourDesc">The first window you see.</p></div>
+          <div><span class="eyebrow" id="tourEyebrow">Screen 1 of 16</span><h2 id="tourName">Home</h2><p class="muted" id="tourDesc">The first window you see.</p></div>
           <ol class="tour-points" id="tourPoints" aria-label="What's on this screen"></ol>
         </div>
       </div>
@@ -1736,7 +1832,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
     </div>
     <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#download">Download</a></li><li><a href="#press">Press kit</a></li></ul></div>
     <div><h4>Help</h4><ul><li><a href="#docs">Quick start</a></li><li><a href="#shortcuts">Shortcuts</a></li><li><a href="#faq">FAQ</a></li><li><a href="#help">Troubleshooting</a></li></ul></div>
-    <div><h4 data-live>Account</h4><h4 data-ea>About</h4><ul><li data-live><a href="https://ai.clavexis.com/account">Your account</a></li><li data-live><a href="https://ai.clavexis.com/signin">Sign in</a></li><li><a href="https://ai.clavexis.com/terms">Terms</a></li><li><a href="https://ai.clavexis.com/privacy">Privacy</a></li><li><a href="https://ai.clavexis.com/contact">Contact</a></li></ul></div>
+    <div><h4 data-live>Account</h4><h4 data-ea>About</h4><ul><li data-live><a href="https://ai.clavexis.com/account">Your account</a></li><li data-live><a href="https://ai.clavexis.com/signin">Sign in</a></li><li><a href="https://ai.clavexis.com/terms">Terms</a></li><li><a href="https://ai.clavexis.com/privacy">Privacy</a></li><li><a href="https://ai.clavexis.com/refunds">Refunds</a></li><li><a href="https://ai.clavexis.com/contact">Contact</a></li></ul></div>
   </div>
 </footer>
 
@@ -1750,7 +1846,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
 
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vwTitle" hidden>
   <div class="vw-bar">
-    <strong id="vwTitle">Home</strong><span class="vw-n" id="vwN">1 / 15</span>
+    <strong id="vwTitle">Home</strong><span class="vw-n" id="vwN">1 / 16</span>
     <div class="vw-tools">
       <button class="vw-btn" id="vwOut" type="button" aria-label="Zoom out">−</button>
       <span class="vw-pct" id="vwPct" aria-live="polite">Fit</span>
@@ -1889,6 +1985,20 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
   if(reduce||!IO)$$(".rv").forEach(function(el){el.classList.add("in")});
   function observeReveal(els){if(reduce||!IO)return els.forEach(function(el){el.classList.add("in")});watch(els,function(el,vis,o){if(vis){el.classList.add("in");o.unobserve(el)}},{rootMargin:"0px 0px -6% 0px"})}
   watch($$("[data-anim]"),function(el,vis){el.classList.toggle("play",vis&&!reduce)},{threshold:.2});
+  /* one day: the step in the middle of the window decides which screenshot shows */
+  (function(){
+    var st=$$("#day .day-step"), im=$$("#day .day-stage img"), dots=$$("#day .day-dots i");
+    function show(n){
+      st.forEach(function(e,i){e.classList.toggle("on",i===n)});
+      im.forEach(function(e,i){e.classList.toggle("on",i===n);e.classList.toggle("past",i<n)});
+      dots.forEach(function(e,i){e.classList.toggle("on",i<=n)});
+    }
+    show(0);
+    /* on phones each step has its own picture, so these load only when the wide layout comes near */
+    watch($$("#day .day-stick"),function(el,vis,o){if(!vis)return;im.forEach(function(e){if(!e.src)e.src=e.dataset.src});if(o)o.disconnect()},{rootMargin:"900px 0px"});
+    if(IO)watch(st,function(el,vis){if(vis)show(st.indexOf(el))},{rootMargin:"-50% 0px -49% 0px"});
+  })();
+  $$(".table-wrap.rv .t").forEach(function(t){$$("tr",t).forEach(function(r,i){r.style.setProperty("--r",i)})});
   watch($$("[data-count]"),function(el,vis,o){
     if(!vis)return; if(o)o.unobserve(el);
     var to=+el.getAttribute("data-count"); if(reduce||!to)return;
@@ -1948,7 +2058,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
   var SCN=[
     {user:"What did I spend here, and on what?",att:"receipt.jpg · 1.2 MB",
      ans:'<p>You spent <strong>$29.70</strong> at a stationery shop on 24 Oct:</p><table><tr><td>Notebooks ×4</td><td>$12.00</td></tr><tr><td>Gel pens, pack of 10</td><td>$6.50</td></tr><tr><td>Geometry set</td><td>$9.00</td></tr><tr><td>Sales tax 8%</td><td>$2.20</td></tr></table>',
-     chips:'<span class="chip local">● on this computer</span><span class="chip">Qwen 3.5 4B</span><span>photo read by SmolVLM2 · 9.6 s</span>'},
+     chips:'<span class="chip local">● on this computer</span><span class="chip">Qwen 3.5 4B</span><span>photo read on this computer</span>'},
     {user:"Find the cheapest ways to learn Python, with sources",
      ans:'<p>Three good options that cost nothing:</p><ol><li>The official Python tutorial, free to read online <sup>[1]</sup></li><li>Free university course videos, like Harvard\'s CS50P <sup>[2]</sup></li><li>Practice sites with small daily exercises <sup>[3]</sup></li></ol><p class="srcs">[1] docs.python.org · [2] cs50.harvard.edu · [3] two practice sites compared</p>',
      chips:'<span class="chip local">● on this computer</span><span class="chip">Qwen 2.5 7B</span><span>3 sources cited</span>'},
