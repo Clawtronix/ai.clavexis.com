@@ -1475,8 +1475,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
       <p class="small muted" data-ea>Buying opens on launch day. <a href="#early-access">Join the early access list</a> and we'll email you when it does.</p>
     </div>
     <div class="cur-bar rv">
-      <p class="small dim" id="curNote" aria-live="polite">Prices in US dollars, paid by card. Any sales tax or VAT is shown at checkout. In&nbsp;India? Switch to ₹&nbsp;INR to pay by UPI.</p>
-      <div class="cur-pick"><span class="small dim" id="curLbl">Currency</span><div class="seg" id="curSeg" role="radiogroup" aria-labelledby="curLbl"><span class="seg-thumb"></span><button type="button" role="radio" aria-checked="true" data-v="usd">$ USD</button><button type="button" role="radio" aria-checked="false" data-v="inr" tabindex="-1">₹ INR</button></div></div>
+      <p class="small dim" id="curNote" aria-live="polite">Prices in US dollars, by card or PayPal. Orders are processed by Paddle.com, our authorised reseller and the merchant of record. Any sales tax or VAT is shown at checkout.</p>
     </div>
     <div class="plans3 plans4">
       <div class="plan rv">
@@ -1528,8 +1527,8 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
         <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Updates included</li>
       </ul>
       <div class="stack" style="margin-top:1.2rem">
-        <div class="notice rv"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><div><strong>How you pay.</strong> By card at checkout, in US dollars: your key appears within seconds, in your account and inbox. In India you can also pay in rupees by UPI or bank transfer; we check those by hand, usually within a few business hours. Have a discount code? Click "Have a discount code?" at checkout.</div></div>
-        <div class="notice rv"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><div><strong>Refunds.</strong> Full refund within 7 days of paying if the key hasn't been activated. <a href="https://ai.clavexis.com/refunds">Refund policy</a></div></div>
+        <div class="notice rv"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><div><strong>How you pay.</strong> By card or PayPal in US dollars, on the secure checkout of Paddle.com, our authorised reseller and the merchant of record. Paddle takes the payment and emails your receipt; your key appears within seconds, in your account and inbox. Have a discount code? Click "Have a discount code?" at checkout.</div></div>
+        <div class="notice rv"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><div><strong>Refunds.</strong> Full refund within 7 days of paying if the key hasn't been activated. Your legal rights as a buyer always apply as well. <a href="https://ai.clavexis.com/refunds">Refund policy</a> · <a href="https://ai.clavexis.com/terms">Terms of sale</a> · <a href="https://ai.clavexis.com/privacy">Privacy policy</a></div></div>
       </div>
     </div>
 
@@ -1807,7 +1806,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
         <tr><th>Fact</th><th>Detail</th></tr>
         <tr><td>Maker</td><td>Clavexis, independent solo developer</td></tr>
         <tr><td>Platforms</td><td>Windows 10/11, macOS 12+, Linux (64-bit); extension for Chrome, Edge, Brave, Opera</td></tr>
-        <tr><td>Price</td><td>$4.99 a month, $19 for 6 months, $35 for 12 months, or $149 lifetime ($99 in launch week). In India also ₹449 / ₹1,699 / ₹2,999 / ₹12,999 (₹8,999 in launch week). 3 computers per licence</td></tr>
+        <tr><td>Price</td><td>$4.99 a month, $19 for 6 months, $35 for 12 months, or $149 lifetime ($99 in launch week). 3 computers per licence</td></tr>
         <tr><td>AI</td><td>Local through Ollama, or the user's own key from 8 cloud providers</td></tr>
         <tr><td>Privacy</td><td>Runs locally; the developer never receives chats, files or photos</td></tr>
         <tr><td>Needs</td><td>8 GB of memory (16 GB recommended), no graphics card</td></tr>
@@ -1832,7 +1831,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
     </div>
     <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#download">Download</a></li><li><a href="#press">Press kit</a></li></ul></div>
     <div><h4>Help</h4><ul><li><a href="#docs">Quick start</a></li><li><a href="#shortcuts">Shortcuts</a></li><li><a href="#faq">FAQ</a></li><li><a href="#help">Troubleshooting</a></li></ul></div>
-    <div><h4 data-live>Account</h4><h4 data-ea>About</h4><ul><li data-live><a href="https://ai.clavexis.com/account">Your account</a></li><li data-live><a href="https://ai.clavexis.com/signin">Sign in</a></li><li><a href="https://ai.clavexis.com/terms">Terms</a></li><li><a href="https://ai.clavexis.com/privacy">Privacy</a></li><li><a href="https://ai.clavexis.com/refunds">Refunds</a></li><li><a href="https://ai.clavexis.com/contact">Contact</a></li></ul></div>
+    <div><h4 data-live>Account</h4><h4 data-ea>About</h4><ul><li data-live><a href="https://ai.clavexis.com/account">Your account</a></li><li data-live><a href="https://ai.clavexis.com/signin">Sign in</a></li><li><a href="https://ai.clavexis.com/terms">Terms of sale</a></li><li><a href="https://ai.clavexis.com/privacy">Privacy</a></li><li><a href="https://ai.clavexis.com/refunds">Refunds</a></li><li><a href="https://ai.clavexis.com/contact">Contact</a></li></ul></div>
   </div>
 </footer>
 
@@ -2417,14 +2416,10 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
     fchips.appendChild(b);
   });
 
-  /* ── currency: US dollars for everyone; rupees only when the visitor picks them (remembered) ── */
-  var cur=store.get("cx-currency")==="inr"?"inr":"usd";
-  function setCur(v,anim){
-    cur=v;
-    $$("[data-inr]").forEach(function(el){el.textContent=el.getAttribute(v==="inr"?"data-inr":"data-usd");if(anim)restart(el,"flip")});
-    $("#curNote").textContent=v==="inr"?"Prices in Indian rupees, including taxes. Pay by UPI or bank transfer.":"Prices in US dollars, paid by card. Any sales tax or VAT is shown at checkout. In India? Switch to ₹ INR to pay by UPI.";
-  }
-  seg($("#curSeg"),function(v){store.set("cx-currency",v);setCur(v,true)}).pick(cur,true); setCur(cur,false);
+  /* ── currency: US dollars only (28 Dec 2026: every sale goes through Paddle) ── */
+  var cur="usd";
+  function setCur(v){cur=v;$$("[data-inr]").forEach(function(el){el.textContent=el.getAttribute(v==="inr"?"data-inr":"data-usd")})}
+  setCur(cur);
 
   /* ── lifetime launch price (7 Dec 2026): shown only while the store's plans say launch week is on
      (launch_until, India time). Before launch the card says what launch week will cost; if the plans can't be read,
@@ -2563,10 +2558,10 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
     ]:[])],
     ["Prices and paying",[
       ["Can I try it first?","There's no free trial. The <a href='#tour'>tour</a> shows every screen of the real app, and if ClavexisAI doesn't work on your computer as described and we can't fix it, you get your money back.",1],
-      ["How much does it cost?","<strong>Monthly:</strong> $4.99. <strong>6 months:</strong> $19. <strong>12 months:</strong> $35. <strong>Lifetime:</strong> $149, paid once ($99 in launch week). Every plan includes every feature with no message limits. In India you can pay in rupees instead: ₹449, ₹1,699, ₹2,999 or ₹12,999 (₹8,999 in launch week), including taxes.",1],
+      ["How much does it cost?","<strong>Monthly:</strong> $4.99. <strong>6 months:</strong> $19. <strong>12 months:</strong> $35. <strong>Lifetime:</strong> $149, paid once ($99 in launch week). Every plan includes every feature with no message limits.",1],
       ["Do the plans renew automatically?","No. You pay for 1, 6 or 12 months up front. Buy more time and it extends your existing key. There's nothing to cancel.",1],
       ["What does lifetime include?","One payment, no end date: everything in ClavexisAI version 1 and all its updates."],
-      ["How do I pay?","<strong>By card</strong> at checkout, in US dollars. Your key appears within seconds, on the checkout page and in your email. <strong>In India</strong> you can also pay in rupees by UPI (scan the QR code with any UPI app) or bank transfer, then enter the transaction reference. We check those by hand, so the key arrives within a few business hours.",1],
+      ["How do I pay?","<strong>By card or PayPal</strong> in US dollars, on the secure checkout of Paddle.com, our authorised reseller and the merchant of record. Paddle emails your receipt, and your key appears within seconds, on the checkout page and in your email.",1],
       ["Do I pay for the AI on top?","Not to us. Local AI is free. With your own cloud key, you pay that provider directly for what you use.",1],
       ["Can I use my ChatGPT Plus or Claude Pro subscription?","Not directly. Those plans are for the provider's own apps. ClavexisAI needs an <strong>API key</strong>, which you create on the provider's developer site and which is normally billed separately, by how much you use. You don't need a key at all if you use the free local AI."],
       ["Does \"no message limits\" include cloud AI?","We never limit your messages. With your own key, the provider's prices and limits still apply. You can set daily and monthly spending limits in ClavexisAI."],
@@ -2613,7 +2608,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
     ["Licence",[
       ["My key says it's invalid","Copy it from your account or the email with no spaces around it. Make sure it's the licence key, not the order number (order numbers start with \"CX\")."],
       ["It says the key is on too many computers","One licence covers 3 computers. Remove one you don't use from your account page, then activate again."],
-      ["I paid but have no key yet","Card payments unlock within seconds: check your spam folder and your account page. UPI and bank transfers are confirmed by hand, usually within a few business hours. After 24 hours, email us your order number (it starts with \"CX\")."],
+      ["I paid but have no key yet","Keys unlock within seconds of paying: check your spam folder and your account page. After an hour, email us your order number (it starts with \"CX\")."],
       ["It says my licence needs to go online","The app re-checks about once a week and keeps working 3 weeks offline. Connect to the internet and open the app once."]
     ]],
     ["Local AI (Ollama)",[

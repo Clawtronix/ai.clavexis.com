@@ -84,8 +84,8 @@
     h.innerHTML = `<div class="wrap nav-in">
       <a class="brand" href="/">ClavexisAI</a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="/#workspaces">Product</a><a href="/pricing">Pricing</a><a href="/download">Download</a>
-        <a href="/download#extension">Extension</a>
+        <a href="/#features">Product</a><a href="/pricing">Pricing</a><a href="/download">Download</a>
+        <a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/privacy">Privacy</a>
       </nav>
       ${user ? `<a class="nav-user" href="/account">${esc(user.name || user.email)}</a>${user.admin ? '<a class="nav-user" href="/admin">Admin</a>' : ''}`
              : '<a class="nav-user" href="/signin">Sign in</a>'}
@@ -93,7 +93,8 @@
       <button class="nav-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-drawer">
         <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg></button></div>
       <div class="nav-drawer" id="nav-drawer" hidden><div class="wrap">
-        <a href="/#workspaces">Product</a><a href="/pricing">Pricing</a><a href="/download">Download</a>
+        <a href="/#features">Product</a><a href="/pricing">Pricing</a><a href="/download">Download</a>
+        <a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/privacy">Privacy</a>
         <a href="/download#extension">Browser extension</a><a href="/contact">Contact &amp; support</a>
         ${user ? `<a href="/account">Your account (${esc(user.name || user.email)})</a>${user.admin ? '<a href="/admin">Admin</a>' : ''}` : '<a href="/signin">Sign in</a>'}
       </div></div>`;
@@ -123,7 +124,7 @@
       <div><h4>Legal</h4><ul><li><a href="/eula">Licence agreement (EULA)</a></li><li><a href="/terms">Terms of sale</a></li>
         <li><a href="/refunds">Refunds</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/contact">Grievance officer</a></li></ul></div>
       </div><div class="foot-base"><span>&copy; ${new Date().getFullYear()} ${esc(name)}. All rights reserved.</span>
-      <span>${b.card_only ? 'Prices in US dollars' : 'Prices in INR, inclusive of taxes'}</span></div>
+      <span>${b.pay_manual ? 'Prices in INR, inclusive of taxes' : 'Prices in US dollars. Orders are processed by our reseller, Paddle.'}</span></div>
       ${regs.length ? `<p class="foot-legal">${regs.map(esc).join(' · ')}</p>` : ''}</div>`;
     return f;
   }

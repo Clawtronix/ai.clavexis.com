@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
+<header class="nav" id="nav"><div class="wrap nav-in"><a class="brand" href="/">ClavexisAI</a><nav class="nav-links" aria-label="Primary"><a href="/#features">Product</a><a href="/pricing">Pricing</a><a href="/download">Download</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/privacy">Privacy</a></nav><a class="btn btn-primary btn-sm nav-cta" href="/download">Download</a></div></header>
 <main class="page"><div class="wrap">
   <div class="page-head">
     <p class="eyebrow">Contact</p>
@@ -19,10 +20,11 @@
     <p class="lede">Questions about ClavexisAI, your licence, a payment or an invoice &mdash; write to us and a person will reply.</p>
   </div>
 
-  <div class="grid" id="cards"><p class="muted">Loading…</p></div>
+  <div class="grid" id="cards"><div class="card"><h3>Support, payments and orders</h3><p><a href="mailto:contact@clavexis.com">contact@clavexis.com</a></p><p class="dim small mt">We reply within one business day.</p></div><div class="card"><h3>Grievance Officer</h3><p><b>Ravi Kant</b><br><a href="mailto:contact@clavexis.com">contact@clavexis.com</a></p></div></div>
 
   <section class="panel mt2" id="biz"></section>
 </div></main>
+<footer><div class="wrap"><div class="foot"><div class="foot-brand"><a class="brand" href="/">ClavexisAI</a><p>One AI workspace for chat, code, research and agents, running on your own computer.</p></div><div><h4>Product</h4><ul><li><a href="/download">Download</a></li><li><a href="/pricing">Pricing</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/contact">Contact &amp; support</a></li><li><a href="mailto:contact@clavexis.com">contact@clavexis.com</a></li></ul></div><div><h4>Legal</h4><ul><li><a href="/terms">Terms of sale</a></li><li><a href="/refunds">Refunds</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/eula">Licence agreement (EULA)</a></li></ul></div></div><div class="foot-base"><span>&copy; 2026 Clavexis. All rights reserved.</span><span>Prices in US dollars. Orders are processed by our reseller, Paddle.</span></div></div></footer>
 
 <script src="/js/site.js"></script>
 <script>
@@ -40,7 +42,7 @@
       <p>Paid but no key yet? Reply to your order email, or write to us with your order number (it starts with "CX")
         and a screenshot of the payment.</p>
       <p class="mt">${mail(b.support_email, 'Order ')}</p>
-      <p class="dim small mt">${b.card_only ? 'Keys are issued automatically as soon as the payment goes through.'
+      <p class="dim small mt">${!b.pay_manual ? 'Keys are issued automatically as soon as the payment goes through.'
         : 'Keys are usually issued within a few business hours of payment.'}</p></div>
     <div class="card"><h3>Grievance Officer</h3>
       <p>${b.grievance_officer ? `<b>${e(b.grievance_officer)}</b><br>` : ''}${mail(b.grievance_email, 'Grievance')}</p>
