@@ -85,6 +85,13 @@
           <p class="err" id="cardErr"></p>
           <p class="dim small mt">Your licence key appears here and in your email as soon as the payment goes through.</p>
         </div>
+        <div id="payPractice" class="hidden">
+          <div class="note warn small"><b>Practice payment.</b> No money moves, and only you as the store's admin can see this. Everything
+            after it is real: the licence key, the emails, your account and the refund.</div>
+          <div class="row mt" style="gap:.7rem"><button class="btn btn-primary" type="button" id="practiceGo">Pay (practice)</button>
+            <button class="btn btn-ghost" type="button" id="practiceNo">Try a declined card</button></div>
+          <p class="err" id="practiceErr"></p>
+        </div>
         <div id="payBank" class="hidden">
           <p class="muted small">Transfer the exact amount by IMPS, NEFT or RTGS, with the order reference in the remarks.</p>
           <dl class="kv mt" id="bankKv"></dl>
@@ -153,7 +160,7 @@
     // what the code takes off: from the order once it exists, otherwise from the preview
     let off = null;
     if (o && o.discount_code) off = { code: o.discount_code, inr: o.discount_amount, list: o.list_amount,
-      usd: o.pay && o.pay.card ? o.pay.card.usd : null };
+      usd: o.pay && (o.pay.card || o.pay.practice) ? (o.pay.card || o.pay.practice).usd : null };
     else if (!o && code) { off = { code: code.code, inr: code.discount, list: code.list_amount, usd: code.usd, label: code.label }; amount = code.amount; }
     const totalUsd = off && off.usd != null ? off.usd : listUsd;
     const discLines = off ? `<div class="line"><span>Price</span><span>${cfg.card_only ? CX.usd(listUsd) : CX.inr(off.list)}</span></div>
@@ -247,7 +254,8 @@
   function startPay() {
     show('stepPay');
     const pay = order.pay || {};
-    $('payAmount').textContent = cfg.card_only && pay.card ? CX.usd(pay.card.usd) : CX.inr(order.amount);
+    const inUsd = pay.card || pay.practice;
+    $('payAmount').textContent = cfg.card_only && inUsd ? CX.usd(inUsd.usd) : CX.inr(order.amount);
     const tabs = [];
     if (pay.upi) {
       tabs.push(['upi', 'UPI']);
@@ -267,9 +275,11 @@
       tabs.push(['card', 'Card']);
       $('cardName').textContent = pay.card.name; $('cardAmt').textContent = '$' + pay.card.usd;
     }
+    if (pay.practice) { tabs.push(['practice', 'Practice (admin)']); $('practiceGo').textContent = `Pay ${CX.usd(pay.practice.usd)} (practice)`; }
     $('payTabs').innerHTML = tabs.map(([k, l], i) => `<button data-p="${k}"${i ? '' : ' class="on"'}>${l}</button>`).join('');
     const pick = (k) => { $('payUpi').classList.toggle('hidden', k !== 'upi'); $('payBank').classList.toggle('hidden', k !== 'bank');
-      $('payCard').classList.toggle('hidden', k !== 'card'); $('utrForm').classList.toggle('hidden', k === 'card');
+      $('payCard').classList.toggle('hidden', k !== 'card'); $('payPractice').classList.toggle('hidden', k !== 'practice');
+      $('utrForm').classList.toggle('hidden', k === 'card' || k === 'practice');
       $('payTabs').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.p === k)); $('utrForm').dataset.method = k; };
     $('payTabs').onclick = (e) => { const b = e.target.closest('[data-p]'); if (b) pick(b.dataset.p); };
     if (tabs.length) pick(tabs[0][0]);
@@ -279,6 +289,14 @@
     try { const r = await CX.api(`/api/orders/${order.id}/pay/card`, { json: {} }); location.href = r.url; }
     catch (err) { $('cardErr').textContent = err.message; $('cardGo').disabled = false; }
   });
+  const practise = (result) => async () => {      // the server answers where a payment company would send the buyer back to
+    const both = [$('practiceGo'), $('practiceNo')];
+    $('practiceErr').textContent = ''; both.forEach((b) => { b.disabled = true; });
+    try { const r = await CX.api(`/api/orders/${order.id}/pay/practice`, { json: { result } }); location.href = r.url; }
+    catch (err) { $('practiceErr').textContent = err.message; both.forEach((b) => { b.disabled = false; }); }
+  };
+  $('practiceGo').addEventListener('click', practise('paid'));
+  $('practiceNo').addEventListener('click', practise('declined'));
   document.addEventListener('click', (e) => { const c = e.target.closest('[data-copy]'); if (c) CX.copy(c.dataset.copy); });
   $('utrForm').addEventListener('submit', async (e) => {
     e.preventDefault(); $('utrErr').textContent = '';
@@ -303,6 +321,8 @@
         $('doneBody').innerHTML = `<p class="lic-key mt">${CX.esc(lic ? lic.key : '')} <button class="copy" data-copy="${CX.esc(lic ? lic.key : '')}">copy</button></p>
           <ol class="steps mt"><li><a href="/download" style="color:var(--brand)">Download ClavexisAI</a> if you haven't yet.</li>
           <li>Open ClavexisAI, paste the key when it asks (or <b>Settings &rarr; Account &rarr; Licence</b>) and press <b>Activate</b>.</li></ol>
+          ${order.practice ? `<div class="note warn small mt">Practice purchase: no money moved. To try a refund too, open
+            <a href="/admin" style="color:var(--brand)">Admin</a>: under Orders, choose Paid, then press Practice refund.</div>` : ''}
           <p class="mt"><a class="btn btn-ghost btn-sm" href="/account">Go to your account</a> ${order.invoice_no ? `<a class="btn btn-ghost btn-sm" href="${CX.apiUrl('/invoice/' + order.id)}" target="_blank">Invoice</a>` : ''}</p>`;
       } else if (order.status === 'rejected') {
         clearInterval(poll);
@@ -338,7 +358,7 @@
     const declined = /^(failed|cancelled)$/.test(q.get('status') || '');
     if (order.status === 'pending_payment' && (declined || !(order.provider && q.get('paid')))) {
       startPay();
-      if (declined) $('cardErr').textContent = "The payment didn't go through. Please try again, or use another card.";
+      if (declined) $('cardErr').textContent = $('practiceErr').textContent = "The payment didn't go through. Please try again, or use another card.";
     } else waitForApproval();
     return;
   }

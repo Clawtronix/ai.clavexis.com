@@ -15,6 +15,11 @@
   <div class="adm-stats" id="stats"></div>
   <div id="setup" class="mt"></div>
 
+  <section class="panel mt"><h2>Try the shop</h2>
+    <p class="muted small">Buy like a customer, but without money. The order, the licence key, the emails, activating the app and the refund are
+      real. Only a confirmed admin can do this, and it never counts as a sale.</p>
+    <div class="row mt" id="tryShop" style="gap:.6rem"></div></section>
+
   <section class="panel mt"><h2>Health</h2>
     <div id="health">Loading…</div>
     <p class="mt"><button class="btn btn-ghost btn-sm" id="hRefresh">Re-check</button>
@@ -111,7 +116,8 @@
         <td class="small">${CX.esc(o.eula_signed_name || '')}<div class="dim">v${CX.esc(o.eula_version || '')} · ${CX.date(o.eula_at)} · ${CX.esc(o.eula_ip || '')}</div></td>
         <td><span class="status ${o.status}">${o.status.replace('_', ' ')}</span></td>
         <td style="white-space:nowrap">${o.status === 'submitted' || o.status === 'pending_payment'
-          ? `<button class="btn btn-primary btn-sm" data-ok="${o.id}">Approve</button> <button class="btn btn-ghost btn-sm" data-no="${o.id}">Reject</button>` : ''}</td></tr>`).join('')}</table>`
+          ? `<button class="btn btn-primary btn-sm" data-ok="${o.id}">Approve</button> <button class="btn btn-ghost btn-sm" data-no="${o.id}">Reject</button>`
+          : o.practice && o.status === 'paid' ? `<button class="btn btn-ghost btn-sm" data-giveback="${o.id}">Practice refund</button>` : ''}</td></tr>`).join('')}</table>`
       : '<p class="muted">Nothing here.</p>';
   }
   function renderLics() {
@@ -126,10 +132,13 @@
   $('filter').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f;
     $('filter').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); renderOrders(); });
   document.addEventListener('click', async (e) => {
-    const t = e.target.closest('[data-ok],[data-no],[data-revoke],[data-restore]'); if (!t) return;
+    const t = e.target.closest('[data-ok],[data-no],[data-revoke],[data-restore],[data-giveback]'); if (!t) return;
     const o = data.orders.find((x) => String(x.id) === (t.dataset.ok || t.dataset.no));
     try {
-      if (t.dataset.ok) {
+      if (t.dataset.giveback) {
+        t.disabled = true;
+        await CX.api(`/api/admin/orders/${t.dataset.giveback}/practice-refund`, { json: {} }); CX.toast('Refunded (practice): the key no longer works');
+      } else if (t.dataset.ok) {
         if (!confirm(`Did ${CX.inr(o.amount)} actually arrive in your account${o.utr ? ' with reference ' + o.utr : ''}?\n\nApproving issues the licence key.`)) return;
         await CX.api(`/api/admin/orders/${o.id}/approve`, { json: { note: '' } }); CX.toast('Approved — licence issued');
       } else if (t.dataset.no) {
@@ -144,6 +153,9 @@
       load();
     } catch (err) { CX.toast(err.message); }
   });
+  const plan = (await CX.api('/api/plans')).plans[0];
+  $('tryShop').innerHTML = plan.periods.map((x) => ['subscription', x.months, x.label, x.usd]).concat([['lifetime', 1, 'lifetime', plan.usd_lifetime]])
+    .map(([kind, months, label, usd]) => `<a class="btn btn-ghost btn-sm" href="/checkout?plan=${plan.id}&kind=${kind}&months=${months}">Buy ${CX.esc(label)}, ${CX.usd(usd)}</a>`).join(' ');
   load();
 })();
 </script>
@@ -171,7 +183,7 @@
       <p class="small mt">Lifetime sold: ${r.lifetime_sold} · monthly sold: ${r.monthly_sold} · refunds: ${r.refunds} ·
       to verify: ${r.to_verify}${r.oldest_waiting_h ? ` (oldest ${r.oldest_waiting_h} h)` : ''} · customers: ${r.users} ·
       active licences: ${r.active_licenses} · monthly ending in 7 days: ${r.expiring_7d} · computers active (7 d): ${r.computers_active_7d} ·
-      downloads (7 d): ${r.downloads_7d} · unpaid card checkouts (7 d): ${r.abandoned_card_checkouts_7d}</p>`;
+      downloads (7 d): ${r.downloads_7d} · unpaid card checkouts (7 d): ${r.abandoned_card_checkouts_7d}${r.practice ? ` · practice purchases (not counted): ${r.practice}` : ''}</p>`;
     const conv = r.trials_total ? Math.round(100 * r.trials_converted / r.trials_total) : 0;
     $('trials').innerHTML = `<div class="adm-stats">${[['Active now', r.trials_active], ['Started (7 d)', r.trials_7d],
       ['Started (all)', r.trials_total], ['Became customers', r.trials_converted + ' (' + conv + '%)']]
