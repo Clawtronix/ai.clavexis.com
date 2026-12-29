@@ -1475,7 +1475,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
       <p class="small muted" data-ea>Buying opens on launch day. <a href="#early-access">Join the early access list</a> and we'll email you when it does.</p>
     </div>
     <div class="cur-bar rv">
-      <p class="small dim" id="curNote" aria-live="polite">Prices in US dollars, by card or PayPal. Orders are processed by Paddle.com, our authorised reseller and the merchant of record. Any sales tax or VAT is shown at checkout.</p>
+      <p class="small dim" id="curNote" aria-live="polite">Prices in US dollars.<span data-seller></span> Any sales tax or VAT is shown at checkout.</p>
     </div>
     <div class="plans3 plans4">
       <div class="plan rv">
@@ -1527,7 +1527,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
         <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Updates included</li>
       </ul>
       <div class="stack" style="margin-top:1.2rem">
-        <div class="notice rv"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><div><strong>How you pay.</strong> By card or PayPal in US dollars, on the secure checkout of Paddle.com, our authorised reseller and the merchant of record. Paddle takes the payment and emails your receipt; your key appears within seconds, in your account and inbox. Have a discount code? Click "Have a discount code?" at checkout.</div></div>
+        <div class="notice rv"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><div><strong>How you pay.</strong> By card in US dollars, on a secure payment page.<span data-seller></span> You get a receipt by email; your key appears within seconds, in your account and inbox. Have a discount code? Click "Have a discount code?" at checkout.</div></div>
         <div class="notice rv"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><div><strong>Refunds.</strong> Full refund within 7 days of paying if the key hasn't been activated. Your legal rights as a buyer always apply as well. <a href="https://ai.clavexis.com/refunds">Refund policy</a> · <a href="https://ai.clavexis.com/terms">Terms of sale</a> · <a href="https://ai.clavexis.com/privacy">Privacy policy</a></div></div>
       </div>
     </div>
@@ -2416,7 +2416,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
     fchips.appendChild(b);
   });
 
-  /* ── currency: US dollars only (28 Dec 2026: every sale goes through Paddle) ── */
+  /* ── currency: US dollars only (28 Dec 2026: every sale is by card) ── */
   var cur="usd";
   function setCur(v){cur=v;$$("[data-inr]").forEach(function(el){el.textContent=el.getAttribute(v==="inr"?"data-inr":"data-usd")})}
   setCur(cur);
@@ -2440,7 +2440,10 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
       note.innerHTML="Launch price until "+d+", then "+pair(ru,ri)+".";note.hidden=false;setCur(cur,false);
     }
     var api=(($('meta[name="cx-api"]')||{}).content||"https://api.clavexis.com").replace(/\/$/,"");
-    function get(u){return fetch(u,{headers:{Accept:"application/json"}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(!d||!d.plans||!d.plans[0])throw 0;return d.plans[0]})}
+    function get(u){return fetch(u,{headers:{Accept:"application/json"}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(!d||!d.plans||!d.plans[0])throw 0;
+      // who takes the payment (the same sentence as tools/static_pages.py, which fills it in for the upload)
+      if("reseller" in d)$$("[data-seller]").forEach(function(el){el.textContent=d.reseller?" Orders are processed by "+d.reseller+", our authorised reseller and the merchant of record.":""});
+      return d.plans[0]})}
     if(window.CX_EARLY_ACCESS){apply(null);return}
     get(api+"/api/plans").catch(function(){return get("/static-api/api/plans.json")}).then(apply,function(){});
   })();
@@ -2561,7 +2564,7 @@ html.ea [data-live],html:not(.ea) [data-ea]{display:none!important}
       ["How much does it cost?","<strong>Monthly:</strong> $4.99. <strong>6 months:</strong> $19. <strong>12 months:</strong> $35. <strong>Lifetime:</strong> $149, paid once ($99 in launch week). Every plan includes every feature with no message limits.",1],
       ["Do the plans renew automatically?","No. You pay for 1, 6 or 12 months up front. Buy more time and it extends your existing key. There's nothing to cancel.",1],
       ["What does lifetime include?","One payment, no end date: everything in ClavexisAI version 1 and all its updates."],
-      ["How do I pay?","<strong>By card or PayPal</strong> in US dollars, on the secure checkout of Paddle.com, our authorised reseller and the merchant of record. Paddle emails your receipt, and your key appears within seconds, on the checkout page and in your email.",1],
+      ["How do I pay?","<strong>By card</strong> in US dollars, on a secure payment page. You get a receipt by email, and your key appears within seconds, on the checkout page and in your email.",1],
       ["Do I pay for the AI on top?","Not to us. Local AI is free. With your own cloud key, you pay that provider directly for what you use.",1],
       ["Can I use my ChatGPT Plus or Claude Pro subscription?","Not directly. Those plans are for the provider's own apps. ClavexisAI needs an <strong>API key</strong>, which you create on the provider's developer site and which is normally billed separately, by how much you use. You don't need a key at all if you use the free local AI."],
       ["Does \"no message limits\" include cloud AI?","We never limit your messages. With your own key, the provider's prices and limits still apply. You can set daily and monthly spending limits in ClavexisAI."],

@@ -79,9 +79,9 @@
           </div>
         </div>
         <div id="payCard" class="hidden">
-          <p class="muted small">Pay by credit/debit card, PayPal, Apple Pay or Google Pay on the secure checkout of
-            <b id="cardName"></b>, our reseller, who handles the payment and emails your receipt. Price in US dollars:</p>
-          <p class="mt"><button class="btn btn-primary" type="button" id="cardGo">Pay <span id="cardAmt"></span> by card / PayPal</button></p>
+          <p class="muted small">Pay by credit or debit card on the secure payment page of <b id="cardName"></b>, our reseller, who
+            handles the payment and emails your receipt. That page also shows the other ways to pay where you live. Price in US dollars:</p>
+          <p class="mt"><button class="btn btn-primary" type="button" id="cardGo">Pay <span id="cardAmt"></span> by card</button></p>
           <p class="err" id="cardErr"></p>
           <p class="dim small mt">Your licence key appears here and in your email as soon as the payment goes through.</p>
         </div>
@@ -120,12 +120,12 @@
           <p class="err small" id="codeErr"></p>
         </div>
       </div>
-      <p class="dim small mt"><span id="sumNote">Sales tax or VAT is added where it applies. Sold by Paddle, our reseller.</span> <a href="/refunds" style="color:var(--brand)">Refund policy</a> ·
+      <p class="dim small mt"><span id="sumNote">Sales tax or VAT is added where it applies.</span> <a href="/refunds" style="color:var(--brand)">Refund policy</a> ·
         <a href="/terms" style="color:var(--brand)">Terms of sale</a></p>
     </aside>
   </div>
 </div></main>
-<footer><div class="wrap"><div class="foot"><div class="foot-brand"><a class="brand" href="/">ClavexisAI</a><p>One AI workspace for chat, code, research and agents, running on your own computer.</p></div><div><h4>Product</h4><ul><li><a href="/download">Download</a></li><li><a href="/pricing">Pricing</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/contact">Contact &amp; support</a></li><li><a href="mailto:contact@clavexis.com">contact@clavexis.com</a></li></ul></div><div><h4>Legal</h4><ul><li><a href="/terms">Terms of sale</a></li><li><a href="/refunds">Refunds</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/eula">Licence agreement (EULA)</a></li></ul></div></div><div class="foot-base"><span>&copy; 2026 Clavexis. All rights reserved.</span><span>Prices in US dollars. Orders are processed by our reseller, Paddle.</span></div></div></footer>
+<footer><div class="wrap"><div class="foot"><div class="foot-brand"><a class="brand" href="/">ClavexisAI</a><p>One AI workspace for chat, code, research and agents, running on your own computer.</p></div><div><h4>Product</h4><ul><li><a href="/download">Download</a></li><li><a href="/pricing">Pricing</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/contact">Contact &amp; support</a></li><li><a href="mailto:contact@clavexis.com">contact@clavexis.com</a></li></ul></div><div><h4>Legal</h4><ul><li><a href="/terms">Terms of sale</a></li><li><a href="/refunds">Refunds</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/eula">Licence agreement (EULA)</a></li></ul></div></div><div class="foot-base"><span>&copy; 2026 Clavexis. All rights reserved.</span><span>Prices in US dollars.</span></div></div></footer>
 
 <script src="/js/site.js"></script>
 <script>
@@ -167,7 +167,8 @@
       ${discLines}
       <div class="line total"><span>Total</span><span>${cfg.card_only ? CX.usd(totalUsd) : CX.inr(amount)}</span></div>`;
     $('codeBox').classList.toggle('hidden', !!o);   // codes go on before the order is made
-    if (cfg.card_only) $('sumNote').textContent = 'Price in US dollars; sales tax or VAT is added at checkout where it applies.';
+    if (cfg.card_only) $('sumNote').textContent = 'Price in US dollars; sales tax or VAT is added at checkout where it applies.'
+      + (cfg.reseller ? ` Sold by ${cfg.reseller}, our reseller.` : '');
     return true;
   }
 
@@ -263,7 +264,7 @@
         + row('Branch', b.branch) + row('Amount', String(order.amount)) + row('Remarks', order.ref);
     }
     if (pay.card) {
-      tabs.push(['card', 'Card / PayPal']);
+      tabs.push(['card', 'Card']);
       $('cardName').textContent = pay.card.name; $('cardAmt').textContent = '$' + pay.card.usd;
     }
     $('payTabs').innerHTML = tabs.map(([k, l], i) => `<button data-p="${k}"${i ? '' : ' class="on"'}>${l}</button>`).join('');
@@ -332,8 +333,13 @@
     if (!user) { location.href = '/signin?next=' + encodeURIComponent(location.pathname + location.search); return; }
     try { order = await CX.api('/api/orders/' + q.get('order')); } catch (e) { location.href = '/account'; return; }
     summarize(order);
-    // back from Paddle / Lemon Squeezy (?paid=1): wait for their confirmation instead of showing the payment options again
-    if (order.status === 'pending_payment' && !(order.provider && q.get('paid'))) startPay(); else waitForApproval();
+    // back from the payment page (?paid=1): wait for its confirmation instead of showing the payment options again.
+    // Dodo Payments also comes back here after a declined card, with &status=failed: show the options and say so.
+    const declined = /^(failed|cancelled)$/.test(q.get('status') || '');
+    if (order.status === 'pending_payment' && (declined || !(order.provider && q.get('paid')))) {
+      startPay();
+      if (declined) $('cardErr').textContent = "The payment didn't go through. Please try again, or use another card.";
+    } else waitForApproval();
     return;
   }
   if (!summarize(null)) return;

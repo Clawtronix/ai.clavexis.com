@@ -124,13 +124,16 @@
       <div><h4>Legal</h4><ul><li><a href="/eula">Licence agreement (EULA)</a></li><li><a href="/terms">Terms of sale</a></li>
         <li><a href="/refunds">Refunds</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/contact">Grievance officer</a></li></ul></div>
       </div><div class="foot-base"><span>&copy; ${new Date().getFullYear()} ${esc(name)}. All rights reserved.</span>
-      <span>${b.pay_manual ? 'Prices in INR, inclusive of taxes' : 'Prices in US dollars. Orders are processed by our reseller, Paddle.'}</span></div>
+      <span>${b.pay_manual ? 'Prices in INR, inclusive of taxes' : 'Prices in US dollars.' + (b.reseller ? ` Orders are processed by our reseller, ${esc(b.reseller)}.` : '')}</span></div>
       ${regs.length ? `<p class="foot-legal">${regs.map(esc).join(' · ')}</p>` : ''}</div>`;
     return f;
   }
 
   async function chrome() {
     const [user, b] = await Promise.all([me(), biz()]);
+    // who takes the payment, on every page that says so (the same sentence as tools/static_pages.py)
+    document.querySelectorAll('[data-seller]').forEach((el) => { el.textContent = b && b.reseller
+      ? ` Orders are processed by ${b.reseller}, our authorised reseller and the merchant of record.` : ''; });
     const old = $('header.nav'); const h = header(user);
     if (old) old.replaceWith(h); else document.body.prepend(h);
     const oldF = $('body > footer'); const f = footer(b);

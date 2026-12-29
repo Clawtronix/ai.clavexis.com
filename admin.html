@@ -44,8 +44,8 @@
       <div class="field"><label for="cPaddle">Paddle discount id</label><input class="input mono" id="cPaddle" placeholder="dsc_…"></div>
       <div class="field" style="flex:1;min-width:160px"><label for="cNote">Note</label><input class="input" id="cNote" placeholder="e.g. YouTube reviewer"></div>
       <button class="btn btn-primary btn-sm">Create</button></form>
-    <p class="dim small mt">Card payments: create the same code in Paddle (Catalog → Discounts; paste its id here) or Lemon Squeezy
-      (Store → Discounts, same code). A 100% code gives the licence straight away with no payment.</p>
+    <p class="dim small mt">Card payments: create the same code in Dodo Payments (Discounts, same code) or Paddle
+      (Catalog → Discounts; paste its id here). A 100% code gives the licence straight away with no payment.</p>
     <div class="table-wrap mt" id="codes"></div></section>
 
   <section class="panel mt"><h2>Find a customer</h2>
@@ -90,7 +90,7 @@
     const st = data.setup, item = (ok, text) => `<li>${ok ? '✅' : '⚠️'} ${text}</li>`;
     const missing = !(st.upi || st.bank || st.card) || !st.smtp || !st.releases || !st.https || !st.business || !st.grievance;
     $('setup').innerHTML = missing ? `<div class="note warn"><b>Setup</b><ul style="margin:.4rem 0 0 1rem;padding:0">
-      ${item(st.upi || st.bank || st.card, 'Payment details (UPI_ID, BANK_ACCOUNT_NO and/or Paddle / Lemon Squeezy in .env) — buyers can\'t pay without them')}
+      ${item(st.upi || st.bank || st.card, 'Payment details (UPI_ID, BANK_ACCOUNT_NO and/or Dodo Payments in .env) — buyers can\'t pay without them')}
       ${item(st.business, 'Business details (BUSINESS_LEGAL_NAME, COMPANY_ADDRESS) — shown on invoices, legal pages and the Contact page')}
       ${item(st.grievance, 'Grievance officer (GRIEVANCE_OFFICER) — required for online sellers in India')}
       ${item(st.gst, 'GSTIN — only once you are GST-registered; invoices then become GST tax invoices')}
@@ -159,8 +159,8 @@
     $('health').textContent = 'Checking…';
     const h = await CX.api('/api/admin/health');
     $('health').innerHTML = `<p><b>${h.ok ? 'All good' : 'Needs attention'}</b> · up ${h.uptime_h} h ·
-      card payments: ${e(h.payments.active || 'off')} (choice: ${e(h.payments.choice)}; Paddle ${h.payments.paddle ? 'ready' : 'not set'},
-      Lemon Squeezy ${h.payments.lemonsqueezy ? 'ready' : 'not set'})</p>
+      card payments: ${e(h.payments.active || 'off')} (choice: ${e(h.payments.choice)}; Dodo Payments ${h.payments.dodo ? 'ready' + (h.payments.dodo_env === 'test' ? ' in TEST mode' : '') : 'not set'},
+      Paddle ${h.payments.paddle ? 'ready' : 'not set'})</p>
       <table class="list">${h.checks.map((c) => `<tr><td>${mark(c.ok)}</td><td>${e(c.name)}</td><td class="dim">${e(c.detail)}</td></tr>`).join('')}</table>`;
   }
   async function report() {

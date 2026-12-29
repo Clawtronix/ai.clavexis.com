@@ -18,7 +18,7 @@
     <p class="eyebrow">Pricing</p>
     <h1>One app. Everything included.</h1>
     <p class="lede">Every workspace, no message limits. ClavexisAI runs on your own computer with local models, or on your own
-      API keys &mdash; so there are no usage fees on top. <span id="payLede">Prices in US dollars. Orders are processed by Paddle.com, our authorised reseller and the merchant of record.</span></p>
+      API keys &mdash; so there are no usage fees on top. <span id="payLede">Prices in US dollars.<span data-seller></span></span></p>
   </div>
 
   <div class="tiers" id="tiers"><div class="tier"><div class="tier-top"><h3>Monthly</h3></div><div class="price">$4.99 <s>/mo</s></div><p class="who">Pay a month at a time. No automatic renewal.</p></div><div class="tier"><div class="tier-top"><h3>6 months</h3></div><div class="price">$19 <s>/6 mo</s></div><p class="who">$3.17 a month. Paid up front, no automatic renewal.</p></div><div class="tier"><div class="tier-top"><h3>12 months</h3></div><div class="price">$35 <s>/12 mo</s></div><p class="who">$2.92 a month. Paid up front, no automatic renewal.</p></div><div class="tier hot"><div class="tier-top"><h3>Lifetime</h3></div><div class="price">$149 <s>once</s></div><p class="who">Pay once, keep it: version 1 and every update to it.</p></div></div>
@@ -31,8 +31,8 @@
     <div class="grid">
       <div class="card"><h3>Can I try it first?</h3><p>There's no free trial. The tour on the home page shows every screen of the
         real app, and if ClavexisAI doesn't work on your computer as described and we can't fix it, you get your money back.</p></div>
-      <div class="card"><h3>How do I pay?</h3><p id="faqPay">By card, PayPal, Apple Pay or Google Pay on Paddle's secure checkout. Paddle is our reseller and
-        the merchant of record: it takes the payment and emails your receipt. Your licence key appears in your account and inbox as soon as the
+      <div class="card"><h3>How do I pay?</h3><p id="faqPay">By card in US dollars, on a secure payment page that also shows the other ways to pay
+        where you live.<span data-seller></span> You get a receipt by email. Your licence key appears in your account and inbox as soon as the
         payment goes through.</p></div>
       <div class="card"><h3>How do I use my licence?</h3><p>Open ClavexisAI and paste the key when it asks (or Settings &rarr; Account &rarr; Licence) and press Activate.
         A licence covers up to 3 of your own computers; you can move a key to a new computer from your account page.</p></div>
@@ -46,11 +46,11 @@
         <a href="/eula" style="color:var(--brand)">licence agreement</a> you sign at checkout, republishing or giving the software or key to
         anyone else makes you liable for the price of every copy provided, plus compensation.</p></div>
       <div class="card"><h3>Refunds?</h3><p>Full refund within 7 days if the key hasn't been activated. See the
-        <a href="/refunds" style="color:var(--brand)">refund policy</a>. Paddle sends the money back to the way you paid.</p></div>
+        <a href="/refunds" style="color:var(--brand)">refund policy</a>. The money goes back to the way you paid.</p></div>
     </div>
   </section>
 </div></main>
-<footer><div class="wrap"><div class="foot"><div class="foot-brand"><a class="brand" href="/">ClavexisAI</a><p>One AI workspace for chat, code, research and agents, running on your own computer.</p></div><div><h4>Product</h4><ul><li><a href="/download">Download</a></li><li><a href="/pricing">Pricing</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/contact">Contact &amp; support</a></li><li><a href="mailto:contact@clavexis.com">contact@clavexis.com</a></li></ul></div><div><h4>Legal</h4><ul><li><a href="/terms">Terms of sale</a></li><li><a href="/refunds">Refunds</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/eula">Licence agreement (EULA)</a></li></ul></div></div><div class="foot-base"><span>&copy; 2026 Clavexis. All rights reserved.</span><span>Prices in US dollars. Orders are processed by our reseller, Paddle.</span></div></div></footer>
+<footer><div class="wrap"><div class="foot"><div class="foot-brand"><a class="brand" href="/">ClavexisAI</a><p>One AI workspace for chat, code, research and agents, running on your own computer.</p></div><div><h4>Product</h4><ul><li><a href="/download">Download</a></li><li><a href="/pricing">Pricing</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/contact">Contact &amp; support</a></li><li><a href="mailto:contact@clavexis.com">contact@clavexis.com</a></li></ul></div><div><h4>Legal</h4><ul><li><a href="/terms">Terms of sale</a></li><li><a href="/refunds">Refunds</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/eula">Licence agreement (EULA)</a></li></ul></div></div><div class="foot-base"><span>&copy; 2026 Clavexis. All rights reserved.</span><span>Prices in US dollars.</span></div></div></footer>
 
 <script src="/js/site.js"></script>
 <script>
@@ -59,7 +59,7 @@
   const cfg = await CX.api('/api/plans');
   const p = cfg.plans[0];
   const want = new URLSearchParams(location.search).get('kind');
-  const cardOnly = !cfg.pay_manual;      // dollars through Paddle, unless UPI / bank details are set up in the store
+  const cardOnly = !cfg.pay_manual;      // dollars by card, unless UPI / bank details are set up in the store
   const usd = (n) => n && !cardOnly ? `<span class="dim small" style="display:block;font-weight:500;font-size:.8rem;margin-top:.4rem">&asymp; ${CX.usd(n)}</span>` : '';
   const price = (inrN, usdN) => cardOnly ? CX.usd(usdN) : CX.inr(inrN);
   if (!cardOnly) {
